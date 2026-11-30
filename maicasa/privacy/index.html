@@ -136,7 +136,7 @@
       <li><strong>Property &amp; task data</strong> &mdash; addresses, maintenance tasks, notes, costs, contents inventory and budget settings you enter or generate</li>
       <li><strong>Building inspection PDFs</strong> &mdash; documents you upload, processed to extract tasks; the file is not retained beyond extraction</li>
       <li><strong>AI chat content</strong> &mdash; messages, photos and quotes submitted to AI features, sent to our AI provider for processing</li>
-      <li><strong>Photos you save</strong> &mdash; photos you attach to tasks, inventory items, garden zones and house guides, stored with your account</li>
+      <li><strong>Photos you save</strong> &mdash; photos you attach to tasks, inventory items, garden zones, house guides and appliance guides, and photos of problems or bills a house-sitter sends you, stored with your account</li>
       <li><strong>Email scanner data</strong> &mdash; only if you connect a mailbox (see Section 5)</li>
       <li><strong>Account information</strong> &mdash; if you create an account, your email address and authentication tokens</li>
       <li><strong>Subscription state</strong> &mdash; tier (Home), status (active/expired) and billing platform identifier from RevenueCat or Stripe</li>
@@ -162,7 +162,7 @@
     <h2>4. AI processing &mdash; Anthropic Claude</h2>
     <p>Maicasa uses the Claude API by Anthropic PBC to power AI features including property scan, photo analysis, inspection PDF parsing and chat. When you use these features, your inputs (text, photos, documents) are transmitted to Anthropic's servers for processing.</p>
     <p>Anthropic's data handling is governed by their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>. We use the API under terms that restrict Anthropic from using your inputs to train their models.</p>
-    <p>A photo or document you send to an AI feature is not kept by Maicasa unless you save it, for example by attaching the photo to a task or an inventory item. Saved photos are stored with your account (see Section 2).</p>
+    <p>A photo or document you send to an AI feature is not kept by Maicasa unless you save it, for example by attaching the photo to a task or an inventory item, or the assistant attaches it to a task for you. Saved photos are stored with your account (see Section 2).</p>
   </section>
 
   <section>
@@ -170,9 +170,9 @@
     <p>Maicasa can read a mailbox you connect to find receipts for things you bought for your home and invoices from tradespeople. It is off unless you turn it on in Settings, and you can disconnect at any time.</p>
     <ul>
       <li><strong>How it connects</strong> &mdash; with an app password you create in your mail account, never your account password. We store it encrypted. You can revoke it from your mail account at any time.</li>
-      <li><strong>What it looks at</strong> &mdash; the sender, subject and date of messages from the last 30 days. A message is opened only when those already look like a receipt or a tradesperson's invoice. Mail from utilities, councils, insurers, phone companies and strata managers is never opened.</li>
-      <li><strong>What happens to an opened message</strong> &mdash; its text, including the text of an attached PDF, is sent to Anthropic (see Section 4) to pick out what was bought or invoiced. Items from a receipt are added to your inventory; an invoice flags the matching task for you to review.</li>
-      <li><strong>What we keep</strong> &mdash; for a message that produced something, its sender and subject, alongside the item or task it produced. For every other message, only an anonymous fingerprint so it is not looked at twice. We do not keep the message itself.</li>
+      <li><strong>What it looks at</strong> &mdash; the sender, subject and date of messages from the last 30 days. A message is opened only when those already look like a receipt or a tradesperson's invoice. Mail from the utilities, councils, insurers, phone companies and strata managers we recognise is never opened, and statements, notices and renewal reminders are not opened from any sender.</li>
+      <li><strong>What happens to an opened message</strong> &mdash; its sender, subject and text, including the text of an attached PDF, are sent to Anthropic in the United States (see Section 4) to pick out what was bought or invoiced. For an invoice, the titles and descriptions of your home's open tasks are sent with it, to find the task it belongs to. Items from a receipt are added to your inventory; an invoice flags the matching task for you to review.</li>
+      <li><strong>What we keep</strong> &mdash; for a message that produced something, its sender, subject and date. An item added from a receipt keeps the order number; a flagged task keeps the provider, the amount, the date and a description of the work. For every other message, only a fingerprint of the message's ID, not its content, so it is not looked at twice. We do not keep the message itself.</li>
       <li><strong>Overnight scans</strong> &mdash; if you leave the scanner on, it also runs once a day on our servers, and sends you a notification only when it has filed something.</li>
       <li><strong>Disconnecting</strong> &mdash; deletes the stored app password and the fingerprints. Items already added to your inventory stay until you remove them.</li>
     </ul>
@@ -232,7 +232,7 @@
   <section>
     <h2>11. Data retention</h2>
     <p>We retain your data for as long as your account is active or as needed to provide the service. On a deletion request, we remove your personal data within 30 days, except where retention is required by law (for example, financial records relating to subscription transactions). Aggregated, anonymised data may be retained indefinitely for product improvement.</p>
-    <p>You can also delete your account yourself in the app, under Settings, Account, Delete account. This deletes your account, your homes and what is recorded in them, and the photos you uploaded. Tasks you added to a home that someone else owns stay with that home, no longer linked to you.</p>
+    <p>You can also delete your account yourself in the app, under Settings, Account, Delete account. This deletes your account, your homes and what is recorded in them, the photos you uploaded (including photos you added to a home someone else owns), and any MaiCollection collections on the same account. Tasks, quotes and other records you added to a home that someone else owns stay with that home, no longer linked to you.</p>
   </section>
 
   <section>
