@@ -108,7 +108,7 @@
 
 <main>
   <h1>Privacy <em>Policy</em></h1>
-  <p class="version">Version 1.4 &middot; Last updated July 2026 &middot; Applies to the Maicasa app</p>
+  <p class="version">Version 1.5 &middot; Last updated December 2026 &middot; Applies to the Maicasa app</p>
 
   <div class="summary">
     <div class="sum-title">
@@ -118,7 +118,7 @@
     <ul class="sum-list">
       <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>We collect only what's needed to run the app</li>
       <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>We never sell your data</li>
-      <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Photos and documents you share with AI are processed, not stored by us</li>
+      <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Photos you send to AI are kept only if you save them to a task or an item</li>
       <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>You can request deletion of your data at any time</li>
       <li><div class="chk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8E4429" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>We comply with the Australian Privacy Act 1988</li>
     </ul>
@@ -136,6 +136,8 @@
       <li><strong>Property &amp; task data</strong> &mdash; addresses, maintenance tasks, notes, costs, contents inventory and budget settings you enter or generate</li>
       <li><strong>Building inspection PDFs</strong> &mdash; documents you upload, processed to extract tasks; the file is not retained beyond extraction</li>
       <li><strong>AI chat content</strong> &mdash; messages, photos and quotes submitted to AI features, sent to our AI provider for processing</li>
+      <li><strong>Photos you save</strong> &mdash; photos you attach to tasks, inventory items, garden zones, house guides and appliance guides, and photos of problems or bills a house-sitter sends you, stored with your account</li>
+      <li><strong>Email scanner data</strong> &mdash; only if you connect a mailbox (see Section 5)</li>
       <li><strong>Account information</strong> &mdash; if you create an account, your email address and authentication tokens</li>
       <li><strong>Subscription state</strong> &mdash; tier (Home), status (active/expired) and billing platform identifier from RevenueCat or Stripe</li>
       <li><strong>Usage data</strong> &mdash; how you interact with app features, in aggregate, for product improvement</li>
@@ -160,11 +162,25 @@
     <h2>4. AI processing &mdash; Anthropic Claude</h2>
     <p>Maicasa uses the Claude API by Anthropic PBC to power AI features including property scan, photo analysis, inspection PDF parsing and chat. When you use these features, your inputs (text, photos, documents) are transmitted to Anthropic's servers for processing.</p>
     <p>Anthropic's data handling is governed by their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>. We use the API under terms that restrict Anthropic from using your inputs to train their models.</p>
-    <p>Photos and documents you share with AI are not stored by Maicasa beyond the current session.</p>
+    <p>A photo or document you send to an AI feature is not kept by Maicasa unless you save it, for example by attaching the photo to a task or an inventory item, or the assistant attaches it to a task for you. Saved photos are stored with your account (see Section 2).</p>
   </section>
 
   <section>
-    <h2>5. Subscriptions and payments</h2>
+    <h2>5. Reading your email (optional)</h2>
+    <p>Maicasa can read a mailbox you connect to find receipts for things you bought for your home and invoices from tradespeople. It is off unless you turn it on in Settings, and you can disconnect at any time.</p>
+    <ul>
+      <li><strong>How it connects</strong> &mdash; with an app password you create in your mail account, never your account password. We store it encrypted. You can revoke it from your mail account at any time.</li>
+      <li><strong>What it looks at</strong> &mdash; the sender, subject and date of messages from the last 30 days. A message is opened only when those already look like a receipt or a tradesperson's invoice. Mail from the utilities, councils, insurers, phone companies and strata managers we recognise is never opened, and statements, notices and renewal reminders are not opened from any sender.</li>
+      <li><strong>What happens to an opened message</strong> &mdash; its sender, subject and text, including the text of an attached PDF, are sent to Anthropic in the United States (see Section 4) to pick out what was bought or invoiced. For an invoice, the titles and descriptions of your home's open tasks are sent with it, to find the task it belongs to. Items from a receipt are added to your inventory; an invoice flags the matching task for you to review.</li>
+      <li><strong>What we keep</strong> &mdash; for a message that produced something, its sender, subject and date. An item added from a receipt keeps the order number; a flagged task keeps the provider, the amount, the date and a description of the work. For every other message, only a fingerprint of the message's ID, not its content, so it is not looked at twice. We do not keep the message itself.</li>
+      <li><strong>Overnight scans</strong> &mdash; if you leave the scanner on, it also runs once a day on our servers, and sends you a notification only when it has filed something.</li>
+      <li><strong>Disconnecting</strong> &mdash; deletes the stored app password and the fingerprints. Items already added to your inventory stay until you remove them.</li>
+    </ul>
+    <p>Wine and golf purchases found this way are handled as described in Section 9.</p>
+  </section>
+
+  <section>
+    <h2>6. Subscriptions and payments</h2>
     <p>Maicasa offers an optional Home subscription. Subscriptions are sold and processed by:</p>
     <ul>
       <li><strong>Apple StoreKit</strong> &mdash; for in-app purchases on iOS</li>
@@ -175,13 +191,13 @@
   </section>
 
   <section>
-    <h2>6. Storage and security</h2>
+    <h2>7. Storage and security</h2>
     <p>Your task and property data is stored with Supabase, Inc., with servers in Sydney, Australia. Supabase is SOC 2 Type II certified. All data is transmitted over encrypted connections (HTTPS/TLS).</p>
     <p>If you believe your data has been compromised, contact us immediately at <a href="mailto:info@maisoftware.app">info@maisoftware.app</a>.</p>
   </section>
 
   <section>
-    <h2>7. Who we share data with</h2>
+    <h2>8. Who we share data with</h2>
     <ul>
       <li><strong>Anthropic PBC</strong> &mdash; to process AI requests (see Section 4)</li>
       <li><strong>Supabase, Inc.</strong> &mdash; to store your task and property data</li>
@@ -195,13 +211,14 @@
   </section>
 
   <section>
-    <h2>8. Sharing between Mai apps</h2>
+    <h2>9. Sharing between Mai apps</h2>
     <p>With consent given in our other apps (MaiCellar, MaiCaddy), your account can receive collection value summaries &mdash; item count, total value, and the date they were calculated. These are stored with your account in Australia, shown in your contents inventory, and deleted with your account.</p>
     <p>We receive only these summary figures &mdash; not the underlying items (your wines stay in MaiCellar; your golf gear stays on your MaiCaddy device). Sharing is turned on in those apps and can be turned off there; see each app's privacy policy for how it works.</p>
+    <p>If you use the email scanner (Section 5) and have linked MaiCellar, a wine order found in your email is sent to your MaiCellar account instead of your Maicasa inventory: the retailer, order number, purchase date, and each wine's name, producer, quantity and price. It is matched by your account email, and MaiCellar accepts it only while you have linking turned on there. A golf purchase is held in Maicasa and passed to MaiCaddy on your device when you open it from Maicasa.</p>
   </section>
 
   <section>
-    <h2>9. Your rights</h2>
+    <h2>10. Your rights</h2>
     <p>Under the Australian Privacy Act 1988 and applicable privacy laws, you have the right to:</p>
     <ul>
       <li>Access the personal information we hold about you</li>
@@ -213,17 +230,18 @@
   </section>
 
   <section>
-    <h2>10. Data retention</h2>
+    <h2>11. Data retention</h2>
     <p>We retain your data for as long as your account is active or as needed to provide the service. On a deletion request, we remove your personal data within 30 days, except where retention is required by law (for example, financial records relating to subscription transactions). Aggregated, anonymised data may be retained indefinitely for product improvement.</p>
+    <p>You can also delete your account yourself in the app, under Settings, Account, Delete account. This deletes your account, your homes and what is recorded in them, the photos you uploaded (including photos you added to a home someone else owns), and any MaiCollection collections on the same account. Tasks, quotes and other records you added to a home that someone else owns stay with that home, no longer linked to you.</p>
   </section>
 
   <section>
-    <h2>11. Children's privacy</h2>
+    <h2>12. Children's privacy</h2>
     <p>Maicasa is not intended for use by children under 13. We do not knowingly collect information from children. Contact us if you believe we have, and we will delete it promptly.</p>
   </section>
 
   <section>
-    <h2>12. Changes to this policy</h2>
+    <h2>13. Changes to this policy</h2>
     <p>Material changes will be notified via the app or by email. Continued use of Maicasa after the effective date constitutes acceptance of the updated policy. The version number at the top always reflects the current version.</p>
   </section>
 
