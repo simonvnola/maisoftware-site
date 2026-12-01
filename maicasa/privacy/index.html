@@ -108,7 +108,7 @@
 
 <main>
   <h1>Privacy <em>Policy</em></h1>
-  <p class="version">Version 1.5 &middot; Last updated December 2026 &middot; Applies to the Maicasa app</p>
+  <p class="version">Version 1.6 &middot; Last updated December 2026 &middot; Applies to the Maicasa app</p>
 
   <div class="summary">
     <div class="sum-title">
@@ -140,7 +140,8 @@
       <li><strong>Email scanner data</strong> &mdash; only if you connect a mailbox (see Section 5)</li>
       <li><strong>Account information</strong> &mdash; if you create an account, your email address and authentication tokens</li>
       <li><strong>Subscription state</strong> &mdash; tier (Home), status (active/expired) and billing platform identifier from RevenueCat or Stripe</li>
-      <li><strong>Usage data</strong> &mdash; how you interact with app features, in aggregate, for product improvement</li>
+      <li><strong>Usage data</strong> &mdash; a record, kept with your account, of when you reach certain steps in the app (for example opening it, starting or finishing a property scan, or seeing the upgrade screen), used to improve the product. We use no third-party analytics service</li>
+      <li><strong>Feedback and problem reports</strong> &mdash; what you send from the app, and feedback you give the in-app assistant, which it may summarise and record for us. We keep it with your account, together with which home it was about, the app version, how serious the assistant judged it, and, if you choose to send a diagnostic report, the results of the app's checks and your device's operating system and version</li>
       <li><strong>Device information</strong> &mdash; device type, OS version and app version for crash diagnostics</li>
     </ul>
     <p>We do not collect payment card details, government identity documents or precise location data.</p>
@@ -151,8 +152,8 @@
     <ul>
       <li>To provide and operate the Maicasa app and its AI features (property scan, photo recognition, inspection PDF import, AI chat, cost estimates)</li>
       <li>To generate task guides, DIY walkthroughs and trade briefs via the Claude API</li>
-      <li>To improve the app through aggregated, anonymised usage analysis</li>
-      <li>To respond to support requests</li>
+      <li>To improve the app by analysing how its features are used</li>
+      <li>To respond to support requests and to feedback you send from the app</li>
       <li>To send transactional notifications you have opted into (e.g. task reminders, scan completion)</li>
     </ul>
     <p>We do not use your data for advertising or to build advertising profiles.</p>
@@ -161,6 +162,7 @@
   <section>
     <h2>4. AI processing &mdash; Anthropic Claude</h2>
     <p>Maicasa uses the Claude API by Anthropic PBC to power AI features including property scan, photo analysis, inspection PDF parsing and chat. When you use these features, your inputs (text, photos, documents) are transmitted to Anthropic's servers for processing.</p>
+    <p>Feedback you send from the app is first read by an automated assistant running on Claude, which sorts it and passes a summary to us; we can read what you sent in full. If your feedback asks a question or needs an answer, the assistant may send you one reply by email, to your account's email address, signed "Jaime, Maicasa".</p>
     <p>Anthropic's data handling is governed by their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>. We use the API under terms that restrict Anthropic from using your inputs to train their models.</p>
     <p>A photo or document you send to an AI feature is not kept by Maicasa unless you save it, for example by attaching the photo to a task or an inventory item, or the assistant attaches it to a task for you. Saved photos are stored with your account (see Section 2).</p>
   </section>
@@ -199,11 +201,12 @@
   <section>
     <h2>8. Who we share data with</h2>
     <ul>
-      <li><strong>Anthropic PBC</strong> &mdash; to process AI requests (see Section 4)</li>
+      <li><strong>Anthropic PBC</strong>, in the United States &mdash; to process AI requests (see Section 4)</li>
       <li><strong>Supabase, Inc.</strong> &mdash; to store your task and property data</li>
       <li><strong>Apple</strong> &mdash; for subscription processing and app distribution via the App Store</li>
       <li><strong>Stripe, Inc.</strong> &mdash; for web-based subscription processing</li>
       <li><strong>RevenueCat (Functional Software, Inc.)</strong> &mdash; to manage and validate subscription state across platforms</li>
+      <li><strong>Resend</strong> &mdash; to send emails from us, such as invitations to share a home, emailed house guides, a house-sitter's reports to the owner and replies to your feedback. Resend is in the United States</li>
       <li><strong>Google Places API</strong> &mdash; to validate property addresses you enter</li>
       <li><strong>Law enforcement or regulators</strong> &mdash; where required by applicable law</li>
     </ul>
