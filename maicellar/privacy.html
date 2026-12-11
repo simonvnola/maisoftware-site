@@ -347,7 +347,7 @@
 <header class="page-hero">
   <div class="page-hero-inner">
     <h1 class="page-title">Privacy <em>Policy</em></h1>
-    <div class="updated">Last updated 17 July 2026</div>
+    <div class="updated">Last updated 12 December 2026</div>
   </div>
 </header>
 
@@ -390,6 +390,7 @@
         <li><strong>Account.</strong> Your email address and authentication tokens from Apple or GitHub sign in. We do not collect your name, phone number, or postal address.</li>
         <li><strong>Cellar data.</strong> Wine names, vintages, regions, varietals, producers, quantities, purchase prices, estimated values, tasting notes, ratings, personal notes, drink windows, serving information, and status updates with their dates.</li>
         <li><strong>Images.</strong> Photos you scan are sent to Anthropic for AI processing. Neither we nor Anthropic store these images beyond the immediate processing of your request.</li>
+        <li><strong>Senders you mark.</strong> Shop email addresses you mark in Missed wine orders, kept by Maicasa with your account.</li>
         <li><strong>Usage.</strong> The number of AI scans you have used and the date of your last pairing suggestion.</li>
         <li><strong>What we do not collect.</strong> No device identifiers, no advertising IDs, and no location data.</li>
       </ul>
@@ -406,7 +407,7 @@
       <p>We share data only with the providers we need to run the service:</p>
       <ul>
         <li><strong>Supabase</strong> &mdash; database and authentication, with servers in Australia and the USA.</li>
-        <li><strong>Anthropic</strong> &mdash; AI processing for label scanning and food pairing. Your data is not used to train their models.</li>
+        <li><strong>Anthropic</strong> &mdash; AI processing for label scanning and food pairing, and, through Maicasa, emails you ask to be checked for wine orders (Anthropic is in the United States). Your data is not used to train their models.</li>
         <li><strong>RevenueCat</strong> &mdash; subscription management, with payments processed by Apple.</li>
       </ul>
     </section>
@@ -414,6 +415,8 @@
     <section id="sharing-mai-apps">
       <h2>Sharing between <em>Mai apps</em></h2>
       <p>With your explicit opt-in (<strong>"Share cellar value with Maicasa"</strong> in Account), we share your cellar's bottle count and total estimated value &mdash; never individual wines &mdash; with your Maicasa account, matched by your account email. It appears in Maicasa's home contents inventory and refreshes while sharing is on. Turning the setting off removes it from Maicasa.</p>
+      <p>If Maicasa&rsquo;s email scanner finds a wine order in your email while linking is on, the retailer, order number, date and each wine&rsquo;s name, producer, quantity and price are saved here under Orders. Nothing joins your cellar until you check the order in.</p>
+      <p>If you pair this phone with Maicasa using a one-time code (<strong>Missed wine orders</strong> in Account), MaiCellar shows the sender, subject and date of emails from the last 30 days that Maicasa&rsquo;s scanner has not filed, which can include personal mail. They are read from Maicasa each time you open the screen and are not stored by MaiCellar. Anyone who uses MaiCellar on this phone can see them until you disconnect. When you pick an email, or mark a shop&rsquo;s sender address, Maicasa opens that mail and sends its sender, subject and text to Anthropic in the United States to look for a wine order; the addresses you mark are kept with your Maicasa account. See the <a href="/maicasa/privacy/">Maicasa privacy policy</a> for more. A pairing key is kept on this phone until you disconnect, sign out or delete your account.</p>
     </section>
 
     <section id="ai-processing">
@@ -435,7 +438,7 @@
 
     <section id="security">
       <h2>Security</h2>
-      <p>All data travels over HTTPS. Our database enforces Row Level Security so that each account can only read its own records. Authentication tokens are stored in the secure keychain on your device, and we never store your password.</p>
+      <p>All data travels over HTTPS. Our database enforces Row Level Security so that each account can only read its own records. Authentication tokens are stored in the secure keychain on your device, and we never store your password. The key that pairs this phone with Maicasa is kept in MaiCellar&rsquo;s own storage on the phone.</p>
     </section>
 
     <section id="children">
