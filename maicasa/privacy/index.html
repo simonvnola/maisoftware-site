@@ -108,7 +108,7 @@
 
 <main>
   <h1>Privacy <em>Policy</em></h1>
-  <p class="version">Version 1.6 &middot; Last updated December 2026 &middot; Applies to the Maicasa app</p>
+  <p class="version">Version 1.7 &middot; Last updated December 2026 &middot; Applies to the Maicasa app</p>
 
   <div class="summary">
     <div class="sum-title">
@@ -134,8 +134,9 @@
     <h2>2. What we collect</h2>
     <ul>
       <li><strong>Property &amp; task data</strong> &mdash; addresses, maintenance tasks, notes, costs, contents inventory and budget settings you enter or generate</li>
+      <li><strong>People you add</strong> &mdash; names, email addresses and phone numbers of tradespeople, housesitters and house-guide contacts you save, with your quotes, house guide entries, sitter reminders and housesitting stays</li>
       <li><strong>Building inspection PDFs</strong> &mdash; documents you upload, processed to extract tasks; the file is not retained beyond extraction</li>
-      <li><strong>AI chat content</strong> &mdash; messages, photos and quotes submitted to AI features, sent to our AI provider for processing</li>
+      <li><strong>AI chat content</strong> &mdash; messages, photos and quotes submitted to AI features, and, when you use the Maicasa assistant, the details from your account it looks up to answer you (see Section 4), sent to our AI provider for processing</li>
       <li><strong>Photos you save</strong> &mdash; photos you attach to tasks, inventory items, garden zones, house guides and appliance guides, and photos of problems or bills a house-sitter sends you, stored with your account</li>
       <li><strong>Email scanner data</strong> &mdash; only if you connect a mailbox (see Section 5)</li>
       <li><strong>Account information</strong> &mdash; if you create an account, your email address and authentication tokens</li>
@@ -162,6 +163,7 @@
   <section>
     <h2>4. AI processing &mdash; Anthropic Claude</h2>
     <p>Maicasa uses the Claude API by Anthropic PBC to power AI features including property scan, photo analysis, inspection PDF parsing and chat. When you use these features, your inputs (text, photos, documents) are transmitted to Anthropic's servers for processing.</p>
+    <p>On the Home plan, the Maicasa assistant can look things up and make changes in the app for you. It only does this after you allow it in the app, and you can turn it off at any time in Settings &rarr; Share data with the assistant. To answer you, it sends Anthropic what it needs: your property's address and details, photos you share and, depending on what you ask, your tasks, budget, inventory, quotes, garden notes, saved tradespeople and housesitters including their contact details, house guide text and reminders, and orders the email scanner is holding for you. It never sends the Getting in or Wi-Fi sections of your house guide, or the links that open your guide. Before it invites someone, emails them, or creates or turns off a link to your guide, it asks you to confirm. If you save someone else's details in Maicasa, please make sure they are happy for you to do so.</p>
     <p>Feedback you send from the app is first read by an automated assistant running on Claude, which sorts it and passes a summary to us; we can read what you sent in full. If your feedback asks a question or needs an answer, the assistant may send you one reply by email, to your account's email address, signed "Jaime, Maicasa".</p>
     <p>Anthropic's data handling is governed by their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>. We use the API under terms that restrict Anthropic from using your inputs to train their models.</p>
     <p>A photo or document you send to an AI feature is not kept by Maicasa unless you save it, for example by attaching the photo to a task or an inventory item, or the assistant attaches it to a task for you. Saved photos are stored with your account (see Section 2).</p>
@@ -195,6 +197,7 @@
   <section>
     <h2>7. Storage and security</h2>
     <p>Your task and property data is stored with Supabase, Inc., with servers in Sydney, Australia. Supabase is SOC 2 Type II certified. All data is transmitted over encrypted connections (HTTPS/TLS).</p>
+    <p>Your conversations with the Maicasa assistant are kept only on your phone, separately for each home, so you can pick up where you left off. We keep your recent messages and the assistant's replies, but not photos or the account details the assistant looked up, although a reply may repeat some of them. A saved conversation is deleted when you start a new chat, turn off Share data with the assistant, sign out, delete the home or delete your account.</p>
     <p>If you believe your data has been compromised, contact us immediately at <a href="mailto:info@maisoftware.app">info@maisoftware.app</a>.</p>
   </section>
 
