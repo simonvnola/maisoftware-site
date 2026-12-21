@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- The Content-Security-Policy for this page is in vercel.json and pins sha256 hashes of the inline <style> and <script> below. Any edit to either block must update those hashes, or the page will break. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Connect an assistant — MaiCellar</title>
+<meta name="description" content="Sign in to MaiCellar and choose whether to let an AI assistant use your cellar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  :root {
+    --bg:             #0F0806;
+    --surface:        #1C0A04;
+    --surface-glass:  rgba(28, 10, 4, 0.82);
+    --gold:           #C8A060;
+    --gold-dim:       #8A6830;
+    --gold-muted:     #5A3A18;
+    --wine:           #6E1622;
+    --cream:          #F2E4C0;
+    --cream-dim:      rgba(242, 228, 192, 0.68);
+    --cream-mute:     rgba(242, 228, 192, 0.46);
+    --hairline:       rgba(200, 160, 96, 0.12);
+    --hairline-strong:rgba(200, 160, 96, 0.25);
+    --error:          #F0A49A;
+  }
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    line-height: 1.7;
+    font-weight: 300;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.63 0 0 0 0 0.38 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+  h1, h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    line-height: 1.15;
+  }
+  a { color: var(--gold); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* NAV */
+  nav.top {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    padding: 20px 48px;
+    border-bottom: 0.5px solid var(--hairline);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* HERO */
+  .page-hero {
+    padding: 56px 24px 28px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(139, 26, 42, 0.14), transparent 60%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  h1.page-title {
+    font-style: italic;
+    font-size: clamp(38px, 7vw, 56px);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  h1.page-title em { color: var(--gold); font-weight: 400; }
+
+  /* CARD */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+    position: relative;
+    z-index: 2;
+  }
+  .card {
+    background: var(--surface-glass);
+    border: 0.5px solid var(--hairline-strong);
+    border-radius: 16px;
+    padding: 32px 32px 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 1px 0 rgba(200,160,96,0.06) inset;
+  }
+  .card h2 {
+    font-style: italic;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .card h2:focus { outline: none; }
+  .card h2 em { color: var(--gold); }
+  .card p { color: var(--cream-dim); margin-bottom: 14px; }
+  .muted { color: var(--cream-mute); font-size: 13.5px; }
+  .app-name {
+    color: var(--gold);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  dl.facts { margin: 18px 0 20px; border-top: 0.5px solid var(--hairline); }
+  dl.facts > div {
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--hairline);
+  }
+  dl.facts dt {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  dl.facts dd { color: var(--cream); overflow-wrap: anywhere; }
+  dl.facts dd .inline-btn { margin-left: 6px; }
+
+  .warning {
+    border: 0.5px solid rgba(240, 164, 154, 0.35);
+    background: rgba(110, 22, 34, 0.28);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .warning strong { font-weight: 600; }
+
+  /* FORMS */
+  form { margin-top: 6px; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    margin: 14px 0 6px;
+  }
+  input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 16px; /* stops iOS zooming in */
+    font-weight: 400;
+    color: var(--cream);
+    background: rgba(15, 8, 6, 0.7);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  input:focus { border-color: var(--gold); }
+  input.code { letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+  .btn-primary { background: var(--gold); color: #0F0806; }
+  .btn-primary:hover { background: #d8b070; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border-color: var(--hairline-strong);
+  }
+  .btn-secondary:hover { border-color: var(--gold); }
+  .btn:disabled { opacity: 0.5; cursor: progress; }
+  .btn-block { width: 100%; margin-top: 18px; }
+  .actions { display: flex; gap: 12px; margin-top: 4px; }
+  .actions .btn { flex: 1; }
+
+  .inline-btn {
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .inline-btn:disabled { opacity: 0.5; cursor: progress; }
+  .switch { margin-top: 16px; text-align: center; }
+
+  .msg { margin-top: 14px; font-size: 14px; }
+  .msg:empty { display: none; }
+  .msg.error { color: var(--error); }
+  .msg.info { color: var(--cream-dim); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    margin: 22px 0 16px;
+    opacity: 0.6;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px 36px;
+    border-top: 0.5px solid var(--hairline);
+    position: relative;
+    z-index: 2;
+    background: #0A0503;
+    font-size: 12.5px;
+    color: var(--gold-dim);
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    nav.top { padding: 16px 24px; }
+    .page-hero { padding: 40px 20px 22px; }
+    .card { padding: 26px 20px 22px; }
+    footer { padding: 28px 24px 32px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="/maicellar/" class="logo">maicellar</a>
+</nav>
+
+<header class="page-hero">
+  <div class="eyebrow">AI assistant</div>
+  <h1 class="page-title">Connect <em>MaiCellar</em></h1>
+</header>
+
+<main>
+
+  <!-- Loading -->
+  <section class="card" id="state-loading" aria-busy="true">
+    <h2 tabindex="-1">One moment&hellip;</h2>
+    <p>Checking this connection request.</p>
+  </section>
+
+  <!-- Problem: no buttons -->
+  <section class="card" id="state-error" hidden>
+    <h2 tabindex="-1">This link isn&rsquo;t <em>working</em></h2>
+    <p id="error-text" role="alert"></p>
+    <p class="muted">Go back to your AI assistant and start connecting MaiCellar again. If it keeps happening, email <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
+  </section>
+
+  <!-- Sign in -->
+  <section class="card" id="state-signin" hidden>
+    <h2 tabindex="-1">Sign in to <em>MaiCellar</em></h2>
+    <p>An AI assistant is asking to use your MaiCellar cellar. Sign in with your MaiCellar account first. You&rsquo;ll then see what it&rsquo;s asking for and can allow or deny it.</p>
+
+    <form id="form-password" method="post" novalidate>
+      <label for="pw-email">Email</label>
+      <input type="email" id="pw-email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+      <label for="pw-password">Password</label>
+      <input type="password" id="pw-password" name="password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary btn-block" id="pw-submit">Sign in</button>
+      <p class="msg" id="pw-msg" aria-live="polite"></p>
+      <div class="switch"><button type="button" class="inline-btn" id="to-otp">Email me a sign-in code instead</button></div>
+    </form>
+
+    <form id="form-otp-email" method="post" novalidate hidden>
+      <label for="otp-email">Email</label>
+      <input type="email" id="otp-email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+      <button type="submit" class="btn btn-primary btn-block" id="otp-send">Email me a code</button>
+      <p class="msg" id="otp-email-msg" aria-live="polite"></p>
+      <div class="switch"><button type="button" class="inline-btn" id="to-password">Sign in with a password instead</button></div>
+    </form>
+
+    <form id="form-otp-code" method="post" novalidate hidden>
+      <p class="msg info" id="otp-sent-msg" aria-live="polite"></p>
+      <label for="otp-code">Code from the email</label>
+      <input type="text" class="code" id="otp-code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="10" required>
+      <button type="submit" class="btn btn-primary btn-block" id="otp-verify">Sign in</button>
+      <p class="msg" id="otp-code-msg" aria-live="polite"></p>
+      <div class="switch"><button type="button" class="inline-btn" id="otp-restart">Use a different email or send a new code</button></div>
+    </form>
+
+    <div class="divider" role="presentation"></div>
+    <p class="muted">Signed up in the app with Apple or Google? Choose the emailed code and enter the same email address that account uses. If you chose Apple&rsquo;s Hide My Email, that is your relay address, ending in @privaterelay.appleid.com.</p>
+    <p class="muted">No account? Download MaiCellar on your iPhone first. You can&rsquo;t create an account on this page.</p>
+  </section>
+
+  <!-- Consent -->
+  <section class="card" id="state-consent" hidden>
+    <h2 tabindex="-1">Allow <span class="app-name" id="c-app-title"></span>?</h2>
+    <p><span class="app-name" id="c-app-name"></span> wants to use your MaiCellar cellar.</p>
+
+    <dl class="facts">
+      <div>
+        <dt>It will be able to</dt>
+        <dd>See, add, change and delete wines in your MaiCellar cellar, including removing label photos of wines it deletes.</dd>
+      </div>
+      <div>
+        <dt>Sends you back to</dt>
+        <dd id="c-redirect"></dd>
+      </div>
+      <div>
+        <dt>Signed in as</dt>
+        <dd><span id="c-email"></span> <button type="button" class="inline-btn" id="c-signout">Not you? Sign out</button></dd>
+      </div>
+    </dl>
+
+    <p class="warning" role="note"><strong>Only allow apps you trust and that you started connecting yourself.</strong> If you didn&rsquo;t just ask an assistant to connect to MaiCellar, choose Deny.</p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="c-deny">Deny</button>
+      <button type="button" class="btn btn-primary" id="c-allow">Allow</button>
+    </div>
+    <p class="msg" id="c-msg" aria-live="polite"></p>
+  </section>
+
+  <!-- After a decision -->
+  <section class="card" id="state-redirecting" hidden>
+    <h2 tabindex="-1" id="r-title">Returning to your assistant&hellip;</h2>
+    <p>You can close this page if it doesn&rsquo;t move on by itself.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>You can disconnect MaiCellar at any time from your assistant&rsquo;s settings.</div>
+    <div><a href="/maicellar/privacy.html">MaiCellar privacy</a> &middot; <a href="mailto:support@maisoftware.app">support@maisoftware.app</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SUPABASE_URL = 'https://qipsvkfycfsdonrlakla.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_gF3E3kraKj7yRW3LWPG5yA_Lc2mVB8t';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var states = ['loading', 'error', 'signin', 'consent', 'redirecting'];
+
+  function show(name) {
+    states.forEach(function (s) { $('state-' + s).hidden = (s !== name); });
+    var h = $('state-' + name).querySelector('h2');
+    if (h) h.focus();
+  }
+  function fail(text) {
+    $('error-text').textContent = text;
+    show('error');
+  }
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+    if (kind === 'error') el.setAttribute('role', 'alert'); else el.removeAttribute('role');
+  }
+  function busy(buttons, on) {
+    buttons.forEach(function (b) { b.disabled = on; });
+  }
+
+  // authorization_id goes straight into an API path, so allow only URL-safe id characters.
+  var authorizationId = new URLSearchParams(window.location.search).get('authorization_id');
+  if (!authorizationId || !/^[A-Za-z0-9_-]{1,256}$/.test(authorizationId)) {
+    fail('This page needs a connection request from your AI assistant, and this link doesn’t have a valid one.');
+    return;
+  }
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    fail('We couldn’t load the sign-in tools. Check your connection and reload the page.');
+    return;
+  }
+
+  var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      // Kept to this tab only, so a shared computer isn't left signed in.
+      storage: window.sessionStorage,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false
+    }
+  });
+
+  function friendlyAuthError(err) {
+    var code = err && err.code;
+    var msg = (err && err.message) || '';
+    if (code === 'invalid_credentials' || /invalid login credentials/i.test(msg)) {
+      return 'That email and password don’t match a MaiCellar account. Try again, or use an emailed code.';
+    }
+    if (code === 'email_not_confirmed') return 'This email address hasn’t been confirmed yet. Use an emailed code instead.';
+    if (code === 'otp_expired' || /expired|invalid/i.test(msg)) return 'That code is wrong or has expired. Check it, or send a new one.';
+    if (/rate limit|too many/i.test(msg) || code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') {
+      return 'Too many attempts. Wait a minute and try again.';
+    }
+    if (err && err.name === 'AuthRetryableFetchError') return 'We couldn’t reach MaiCellar. Check your connection and try again.';
+    return 'Sign-in didn’t work. Please try again.';
+  }
+
+  // Only navigate to real redirect targets, never script or data URLs.
+  function safeRedirect(urlString) {
+    try {
+      var u = new URL(urlString);
+      var blocked = ['javascript:', 'data:', 'vbscript:', 'blob:', 'file:'];
+      if (blocked.indexOf(u.protocol) !== -1) return null;
+      return u.href;
+    } catch (e) {
+      return null;
+    }
+  }
+  function goTo(urlString, title) {
+    var href = safeRedirect(urlString);
+    if (!href) {
+      fail('The assistant gave us a return address we can’t open. Your choice was recorded; go back to your assistant.');
+      return;
+    }
+    $('r-title').textContent = title;
+    show('redirecting');
+    window.location.assign(href);
+  }
+  function hostOf(urlString) {
+    try {
+      var u = new URL(urlString);
+      return u.host || (u.protocol + u.pathname);
+    } catch (e) {
+      return 'Unknown';
+    }
+  }
+
+  // ----- Consent -----
+  async function loadConsent() {
+    show('loading');
+    var res;
+    try {
+      res = await client.auth.oauth.getAuthorizationDetails(authorizationId);
+    } catch (e) {
+      fail('We couldn’t check this connection request. Reload the page to try again.');
+      return;
+    }
+    var data = res && res.data;
+    var err = res && res.error;
+    if (err) {
+      if (err.name === 'AuthSessionMissingError') { showSignIn(); return; }
+      if (err.status === 401) {
+        await client.auth.signOut({ scope: 'local' });
+        showSignIn();
+        return;
+      }
+      if (err.status === 404 || err.status === 400 || err.status === 410) {
+        fail('This connection request has expired or has already been used.');
+        return;
+      }
+      fail('We couldn’t check this connection request. Reload the page to try again.');
+      return;
+    }
+    if (data && data.redirect_url && !data.authorization_id) {
+      // Already allowed before: send them straight back.
+      goTo(data.redirect_url, 'Already connected. Returning to your assistant…');
+      return;
+    }
+    if (!data || !data.authorization_id) {
+      fail('We couldn’t read this connection request.');
+      return;
+    }
+
+    var name = (data.client && typeof data.client.name === 'string' && data.client.name.trim()) || 'An unnamed app';
+    $('c-app-title').textContent = name;
+    $('c-app-name').textContent = name;
+    $('c-redirect').textContent = data.redirect_uri ? hostOf(data.redirect_uri) : 'Unknown';
+
+    var sess = await client.auth.getSession();
+    var email = (sess.data.session && sess.data.session.user && sess.data.session.user.email) ||
+                (data.user && data.user.email) || 'your account';
+    $('c-email').textContent = email;
+    setMsg($('c-msg'), '');
+    busy([$('c-allow'), $('c-deny'), $('c-signout')], false);
+    show('consent');
+  }
+
+  async function decide(approve) {
+    var buttons = [$('c-allow'), $('c-deny'), $('c-signout')];
+    busy(buttons, true);
+    setMsg($('c-msg'), approve ? 'Allowing…' : 'Denying…', 'info');
+    var res;
+    try {
+      res = approve
+        ? await client.auth.oauth.approveAuthorization(authorizationId, { skipBrowserRedirect: true })
+        : await client.auth.oauth.denyAuthorization(authorizationId, { skipBrowserRedirect: true });
+    } catch (e) {
+      res = { data: null, error: e };
+    }
+    if (res.error || !res.data || !res.data.redirect_url) {
+      var status = res.error && res.error.status;
+      var text = (status === 404 || status === 400 || status === 410)
+        ? 'This connection request has expired or has already been used. Start again from your assistant.'
+        : 'That didn’t go through. Please try again.';
+      setMsg($('c-msg'), text, 'error');
+      busy(buttons, false);
+      return;
+    }
+    goTo(res.data.redirect_url, approve ? 'Allowed. Returning to your assistant…' : 'Denied. Returning to your assistant…');
+  }
+
+  $('c-allow').addEventListener('click', function () { decide(true); });
+  $('c-deny').addEventListener('click', function () { decide(false); });
+  $('c-signout').addEventListener('click', async function () {
+    var b = $('c-signout');
+    b.disabled = true;
+    try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* the local session is cleared regardless */ }
+    b.disabled = false;
+    showSignIn();
+  });
+
+  // ----- Sign in -----
+  function showSignIn() {
+    $('form-password').hidden = false;
+    $('form-otp-email').hidden = true;
+    $('form-otp-code').hidden = true;
+    ['pw-msg', 'otp-email-msg', 'otp-code-msg', 'otp-sent-msg'].forEach(function (id) { setMsg($(id), ''); });
+    $('pw-password').value = '';
+    $('otp-code').value = '';
+    show('signin');
+  }
+
+  var otpEmail = '';
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  $('form-password').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var email = $('pw-email').value.trim();
+    var password = $('pw-password').value;
+    var msg = $('pw-msg');
+    if (!validEmail(email)) { setMsg(msg, 'Enter the email address of your MaiCellar account.', 'error'); $('pw-email').focus(); return; }
+    if (!password) { setMsg(msg, 'Enter your password.', 'error'); $('pw-password').focus(); return; }
+    var btns = [$('pw-submit'), $('to-otp')];
+    busy(btns, true);
+    setMsg(msg, 'Signing in…', 'info');
+    var res;
+    try { res = await client.auth.signInWithPassword({ email: email, password: password }); }
+    catch (e) { res = { error: e }; }
+    busy(btns, false);
+    if (res.error) { setMsg(msg, friendlyAuthError(res.error), 'error'); return; }
+    $('pw-password').value = '';
+    setMsg(msg, '');
+    loadConsent();
+  });
+
+  $('to-otp').addEventListener('click', function () {
+    $('otp-email').value = $('pw-email').value;
+    $('form-password').hidden = true;
+    $('form-otp-email').hidden = false;
+    setMsg($('otp-email-msg'), '');
+    $('otp-email').focus();
+  });
+  $('to-password').addEventListener('click', function () {
+    $('pw-email').value = $('otp-email').value;
+    $('form-otp-email').hidden = true;
+    $('form-password').hidden = false;
+    $('pw-email').focus();
+  });
+  $('otp-restart').addEventListener('click', function () {
+    $('form-otp-code').hidden = true;
+    $('form-otp-email').hidden = false;
+    $('otp-code').value = '';
+    setMsg($('otp-code-msg'), '');
+    $('otp-email').focus();
+  });
+
+  $('form-otp-email').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var email = $('otp-email').value.trim();
+    var msg = $('otp-email-msg');
+    if (!validEmail(email)) { setMsg(msg, 'Enter the email address of your MaiCellar account.', 'error'); $('otp-email').focus(); return; }
+    var btns = [$('otp-send'), $('to-password')];
+    busy(btns, true);
+    setMsg(msg, 'Sending…', 'info');
+    var res;
+    try { res = await client.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } }); }
+    catch (e) { res = { error: e }; }
+    busy(btns, false);
+    var err = res.error;
+    // An unknown email is answered the same way as a known one, so this page
+    // doesn't reveal who has an account.
+    var unknownUser = err && (err.code === 'otp_disabled' || /signups not allowed/i.test(err.message || ''));
+    if (err && !unknownUser) { setMsg(msg, friendlyAuthError(err), 'error'); return; }
+    otpEmail = email;
+    setMsg(msg, '');
+    $('form-otp-email').hidden = true;
+    $('form-otp-code').hidden = false;
+    setMsg($('otp-sent-msg'), 'If ' + email + ' has a MaiCellar account, we’ve emailed it a sign-in code. It can take a minute to arrive.', 'info');
+    $('otp-code').focus();
+  });
+
+  $('form-otp-code').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var code = $('otp-code').value.replace(/\s+/g, '');
+    var msg = $('otp-code-msg');
+    if (!/^[0-9]{6,10}$/.test(code)) { setMsg(msg, 'Enter the code from the email. It’s six digits.', 'error'); $('otp-code').focus(); return; }
+    var btns = [$('otp-verify'), $('otp-restart')];
+    busy(btns, true);
+    setMsg(msg, 'Checking…', 'info');
+    var res;
+    try { res = await client.auth.verifyOtp({ email: otpEmail, token: code, type: 'email' }); }
+    catch (e) { res = { error: e }; }
+    busy(btns, false);
+    if (res.error) { setMsg(msg, friendlyAuthError(res.error), 'error'); return; }
+    $('otp-code').value = '';
+    setMsg(msg, '');
+    loadConsent();
+  });
+
+  // ----- Start -----
+  (async function start() {
+    var s;
+    try { s = await client.auth.getSession(); } catch (e) { s = null; }
+    if (s && s.data && s.data.session) loadConsent();
+    else showSignIn();
+  })();
+})();
+</script>
+</body>
+</html>
