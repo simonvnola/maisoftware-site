@@ -706,7 +706,9 @@
     var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     var code = params.get('code');
     var linkError = params.get('error_description') || hash.get('error_description') || params.get('error') || hash.get('error');
-    var hashTokens = hash.get('access_token') && hash.get('refresh_token');
+    // Tokens in the hash (implicit flow) are never accepted: anyone can craft
+    // a link carrying their own tokens and sign a visitor into their account.
+    var hashTokens = hash.get('access_token') || hash.get('refresh_token');
     if (!code && !linkError && !hashTokens) return null;
     var result = null;
     if (code) {
@@ -714,13 +716,10 @@
         var r = await client.auth.exchangeCodeForSession(code);
         if (r.error) result = friendlyAuthError(r.error);
       } catch (e) { result = friendlyAuthError(e); }
-    } else if (hashTokens) {
-      try {
-        var r2 = await client.auth.setSession({ access_token: hash.get('access_token'), refresh_token: hash.get('refresh_token') });
-        if (r2.error) result = friendlyAuthError(r2.error);
-      } catch (e) { result = friendlyAuthError(e); }
-    } else {
+    } else if (linkError) {
       result = 'That sign-in link is wrong or has expired. Ask for a new code below.';
+    } else {
+      result = 'That sign-in link can\'t be used here. Ask for a new code below.';
     }
     // Drop the code, tokens and flow id from the address bar; keep authorization_id.
     window.history.replaceState(null, '', returnUrl);
