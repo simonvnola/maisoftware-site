@@ -24,7 +24,7 @@
     --wine:           #6E1622;
     --cream:          #F2E4C0;
     --cream-dim:      rgba(242, 228, 192, 0.68);
-    --cream-mute:     rgba(242, 228, 192, 0.46);
+    --cream-mute:     rgba(242, 228, 192, 0.62);
     --hairline:       rgba(200, 160, 96, 0.12);
     --hairline-strong:rgba(200, 160, 96, 0.25);
     --error:          #F0A49A;
@@ -161,6 +161,13 @@
   }
   dl.facts dd { color: var(--cream); overflow-wrap: anywhere; }
   dl.facts dd .inline-btn { margin-left: 6px; }
+  dl.facts dd.host {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+  }
+  dl.facts .hint { display: block; font-size: 13px; color: var(--cream-mute); margin-top: 2px; }
 
   .warning {
     border: 0.5px solid rgba(240, 164, 154, 0.35);
@@ -258,7 +265,7 @@
     z-index: 2;
     background: #0A0503;
     font-size: 12.5px;
-    color: var(--gold-dim);
+    color: var(--cream-mute);
   }
   .footer-inner {
     max-width: 1140px;
@@ -302,14 +309,15 @@
 
   <!-- Problem: no buttons -->
   <section class="card" id="state-error" hidden>
-    <h2 tabindex="-1">This link isn&rsquo;t <em>working</em></h2>
-    <p id="error-text" role="alert"></p>
+    <h2 tabindex="-1" aria-describedby="error-text">This link isn&rsquo;t <em>working</em></h2>
+    <p id="error-text"></p>
     <p class="muted">Go back to your AI assistant and start connecting MaiCellar again. If it keeps happening, email <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
   </section>
 
   <!-- Sign in -->
   <section class="card" id="state-signin" hidden>
     <h2 tabindex="-1">Sign in to <em>MaiCellar</em></h2>
+    <p class="msg info" id="signin-notice" aria-live="polite"></p>
     <p>An AI assistant is asking to use your MaiCellar cellar. Sign in with your MaiCellar account first. You&rsquo;ll then see what it&rsquo;s asking for and can allow or deny it.</p>
 
     <form id="form-password" method="post" novalidate>
@@ -340,7 +348,7 @@
     </form>
 
     <div class="divider" role="presentation"></div>
-    <p class="muted">Signed up in the app with Apple or Google? Choose the emailed code and enter the same email address that account uses. If you chose Apple&rsquo;s Hide My Email, that is your relay address, ending in @privaterelay.appleid.com.</p>
+    <p class="muted">Signed up in the app with Apple or Google? Choose the emailed code and enter the same email address that account uses. If you signed up with Apple and hid your email, use your Apple relay address (it ends in @privaterelay.appleid.com). If no email arrives, sign in with Apple in the app and contact <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
     <p class="muted">No account? Download MaiCellar on your iPhone first. You can&rsquo;t create an account on this page.</p>
   </section>
 
@@ -356,7 +364,8 @@
       </div>
       <div>
         <dt>Sends you back to</dt>
-        <dd id="c-redirect"></dd>
+        <dd class="host" id="c-redirect"></dd>
+        <dd class="hint">Check this is the assistant you&rsquo;re using. Any app can call itself by another app&rsquo;s name.</dd>
       </div>
       <div>
         <dt>Signed in as</dt>
@@ -428,10 +437,26 @@
     return;
   }
 
+  function storeFor(key) {
+    return /code-verifier$/.test(key) ? window.localStorage : window.sessionStorage;
+  }
+  var authStorage = {
+    getItem: function (k) { return storeFor(k).getItem(k); },
+    setItem: function (k, v) { storeFor(k).setItem(k, v); },
+    removeItem: function (k) { storeFor(k).removeItem(k); }
+  };
+  // Where an emailed sign-in link brings the customer back to.
+  var returnUrl = window.location.origin + window.location.pathname +
+    '?authorization_id=' + encodeURIComponent(authorizationId);
+
   var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: {
-      // Kept to this tab only, so a shared computer isn't left signed in.
-      storage: window.sessionStorage,
+      // The signed-in session stays in this tab only, so a shared computer
+      // isn't left signed in. The PKCE code verifier (useless without the
+      // emailed link) goes to localStorage, so an emailed sign-in link that
+      // opens in a new tab can still finish signing in.
+      storage: authStorage,
+      flowType: 'pkce',
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false
@@ -445,7 +470,10 @@
       return 'That email and password don’t match a MaiCellar account. Try again, or use an emailed code.';
     }
     if (code === 'email_not_confirmed') return 'This email address hasn’t been confirmed yet. Use an emailed code instead.';
-    if (code === 'otp_expired' || /expired|invalid/i.test(msg)) return 'That code is wrong or has expired. Check it, or send a new one.';
+    if (err && err.name === 'AuthPKCECodeVerifierMissingError') {
+      return 'That sign-in link has to be opened in the same browser you asked for it from. Enter the code from the email instead, or ask for a new one.';
+    }
+    if (code === 'otp_expired' || /expired|invalid/i.test(msg)) return 'That code or link is wrong or has expired. Check it, or ask for a new one.';
     if (/rate limit|too many/i.test(msg) || code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') {
       return 'Too many attempts. Wait a minute and try again.';
     }
@@ -545,6 +573,11 @@
     } catch (e) {
       res = { data: null, error: e };
     }
+    if (res.error && (res.error.name === 'AuthSessionMissingError' || res.error.status === 401)) {
+      try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* local session is cleared regardless */ }
+      showSignIn('Your sign-in expired. Please sign in again to finish connecting.');
+      return;
+    }
     if (res.error || !res.data || !res.data.redirect_url) {
       var status = res.error && res.error.status;
       var text = (status === 404 || status === 400 || status === 410)
@@ -568,7 +601,8 @@
   });
 
   // ----- Sign in -----
-  function showSignIn() {
+  function showSignIn(notice) {
+    setMsg($('signin-notice'), notice || '', notice ? 'info' : '');
     $('form-password').hidden = false;
     $('form-otp-email').hidden = true;
     $('form-otp-code').hidden = true;
@@ -631,7 +665,7 @@
     busy(btns, true);
     setMsg(msg, 'Sending…', 'info');
     var res;
-    try { res = await client.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } }); }
+    try { res = await client.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: returnUrl } }); }
     catch (e) { res = { error: e }; }
     busy(btns, false);
     var err = res.error;
@@ -643,7 +677,7 @@
     setMsg(msg, '');
     $('form-otp-email').hidden = true;
     $('form-otp-code').hidden = false;
-    setMsg($('otp-sent-msg'), 'If ' + email + ' has a MaiCellar account, we’ve emailed it a sign-in code. It can take a minute to arrive.', 'info');
+    setMsg($('otp-sent-msg'), 'If ' + email + ' has a MaiCellar account, we’ve emailed you a sign-in code or link. Enter the code below, or open the link on this device. It can take a minute to arrive.', 'info');
     $('otp-code').focus();
   });
 
@@ -651,7 +685,7 @@
     ev.preventDefault();
     var code = $('otp-code').value.replace(/\s+/g, '');
     var msg = $('otp-code-msg');
-    if (!/^[0-9]{6,10}$/.test(code)) { setMsg(msg, 'Enter the code from the email. It’s six digits.', 'error'); $('otp-code').focus(); return; }
+    if (!/^[0-9]{6,10}$/.test(code)) { setMsg(msg, 'Enter the number code from the email, digits only.', 'error'); $('otp-code').focus(); return; }
     var btns = [$('otp-verify'), $('otp-restart')];
     busy(btns, true);
     setMsg(msg, 'Checking…', 'info');
@@ -666,7 +700,36 @@
   });
 
   // ----- Start -----
+  // Returning from an emailed sign-in link: ?code= (PKCE) or an error in the hash.
+  async function handleEmailLinkReturn() {
+    var params = new URLSearchParams(window.location.search);
+    var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    var code = params.get('code');
+    var linkError = params.get('error_description') || hash.get('error_description') || params.get('error') || hash.get('error');
+    var hashTokens = hash.get('access_token') && hash.get('refresh_token');
+    if (!code && !linkError && !hashTokens) return null;
+    var result = null;
+    if (code) {
+      try {
+        var r = await client.auth.exchangeCodeForSession(code);
+        if (r.error) result = friendlyAuthError(r.error);
+      } catch (e) { result = friendlyAuthError(e); }
+    } else if (hashTokens) {
+      try {
+        var r2 = await client.auth.setSession({ access_token: hash.get('access_token'), refresh_token: hash.get('refresh_token') });
+        if (r2.error) result = friendlyAuthError(r2.error);
+      } catch (e) { result = friendlyAuthError(e); }
+    } else {
+      result = 'That sign-in link is wrong or has expired. Ask for a new code below.';
+    }
+    // Drop the code, tokens and flow id from the address bar; keep authorization_id.
+    window.history.replaceState(null, '', returnUrl);
+    return result;
+  }
+
   (async function start() {
+    var linkProblem = await handleEmailLinkReturn();
+    if (linkProblem) { showSignIn(linkProblem); return; }
     var s;
     try { s = await client.auth.getSession(); } catch (e) { s = null; }
     if (s && s.data && s.data.session) loadConsent();
