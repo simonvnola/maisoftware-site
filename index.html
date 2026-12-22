@@ -308,24 +308,6 @@
   .duo { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 26px); max-width: 520px; margin: 0 auto; width: 100%; }
   .duo .phone:nth-child(1) { transform: translateY(-4%); }
   .duo .phone:nth-child(2) { transform: translateY(4%); }
-  .ledger {
-    background: var(--card); border: 1px solid rgba(160, 82, 45, 0.22); border-radius: 20px;
-    padding: 22px 24px 6px; max-width: 440px; margin: 0 auto;
-    box-shadow: 0 30px 60px -34px rgba(126, 63, 33, 0.45);
-  }
-  .ledger .cap, .ledger .tot {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--clay-deep); display: flex; justify-content: space-between; gap: 10px;
-  }
-  .ledger .cap { padding-bottom: 12px; border-bottom: 1px solid rgba(160, 82, 45, 0.18); }
-  .ledger .tot { padding: 14px 0 16px; }
-  .job {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
-    padding: 14px 0; border-bottom: 1px dashed rgba(160, 82, 45, 0.2); font-size: 15.5px;
-  }
-  .job .t { color: var(--ink); }
-  .job .t small { display: block; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
-  .job .cost { font-family: var(--mono); font-size: 13.5px; color: var(--clay-deep); white-space: nowrap; }
   .shot-note {
     text-align: center; margin-top: clamp(20px, 3vw, 34px);
     font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
@@ -578,14 +560,11 @@
       </div>
     </div>
     <div class="app-vis">
-      <div class="ledger">
-        <div class="cap"><span>Tasks</span><span>est. cost</span></div>
-        <div class="job"><span class="t">Clean gutters before the storms<small>High priority · summer</small></span><span class="cost">$280</span></div>
-        <div class="job"><span class="t">Service the hot water system<small>Medium priority · autumn</small></span><span class="cost">$190</span></div>
-        <div class="job"><span class="t">Repaint the south fence<small>Low priority · spring</small></span><span class="cost">$650</span></div>
-        <div class="tot"><span>Planned this year</span><span>$1,120</span></div>
+      <div class="duo">
+        <div class="phone"><img src="/assets/shots/maicasa-tasks.webp" width="603" height="1311" loading="lazy" decoding="async" alt="Maicasa's Tasks screen: a suggested focus to clean the gutters, then other jobs, each with a priority and an estimated cost range."></div>
+        <div class="phone"><img src="/assets/shots/maicasa-inventory.webp" width="603" height="1311" loading="lazy" decoding="async" alt="Maicasa's Inventory screen: an estimated contents value above items grouped by room, each with a value and condition."></div>
       </div>
-      <p class="shot-note">Example records · not live data</p>
+      <p class="shot-note">Real screens · example property. Costs and values are estimates.</p>
     </div>
   </article>
 
