@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#5638A8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235638A8'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23FAF9F6' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/InstrumentSans-normal-400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,7 +23,7 @@
     --card:       #FFFFFF;
     --ink:        #211A2E;
     --ink-soft:   #574E6B;
-    --ink-faint:  #7D7590;
+    --ink-faint:  #6F6784;
     --iris:       #5638A8;
     --iris-deep:  #3E2880;
     --wash:       #EFEBF8;
@@ -35,9 +36,8 @@
     --teal-deep:  #0A5347;
     --teal-wash:  #E7F2EF;
     --cellar:     #171009;
-    --cellar-2:   #221708;
+    --cellar-2:   #2A1A0C;
     --gold:       #D4AB6A;
-    --gold-dim:   #97783F;
     --cream:      #F4E7C4;
     --fern:       #3E6B33;
     --fern-deep:  #2E5226;
@@ -45,512 +45,334 @@
     --river:      #0E3A5D;
     --river-deep: #0A2C46;
     --buoy:       #FF5A1F;
-    --buoy-deep:  #E64A12;
     --lagoon:     #265C5A;
     --lagoon-deep:#1E4A48;
     --lagoon-wash:#EEF6F5;
-    --night:      #172554;
-    --night-2:    #3557D4;
+    --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --mono: 'Spline Sans Mono', ui-monospace, Menlo, monospace;
+    --wrap: 1160px;
+    --pad: clamp(20px, 5vw, 48px);
   }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--sans);
     background: var(--paper);
     color: var(--ink);
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   ::selection { background: var(--wash); color: var(--iris-deep); }
+  img { max-width: 100%; height: auto; display: block; }
   h1, h2, h3 {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--serif);
     font-weight: 400;
     line-height: 1.08;
-    letter-spacing: -0.015em;
-  }
-  .mono {
-    font-family: 'Spline Sans Mono', ui-monospace, Menlo, monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   a { color: var(--iris); }
   a:focus-visible, button:focus-visible {
     outline: 2px solid var(--iris);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 6px;
   }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  .skip {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none;
+  }
+  .skip:focus { left: 12px; }
 
   /* NAV */
   .top {
     position: sticky; top: 0; z-index: 40;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
-    padding: 20px clamp(20px, 5vw, 56px);
-    background: rgba(250, 249, 246, 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(250, 249, 246, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule-soft);
+  }
+  .top-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    min-height: 64px;
   }
   .wordmark {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--sans);
     font-style: italic;
     font-weight: 500;
     font-size: 20px;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .wordmark .dot { color: var(--iris); }
-  .top-links { display: flex; gap: clamp(14px, 2.5vw, 28px); align-items: baseline; }
+  .top-links { display: flex; gap: clamp(14px, 2.2vw, 26px); align-items: center; }
   .top-links a {
-    font-size: 13.5px;
+    font-size: 14.5px;
     color: var(--ink-soft);
     text-decoration: none;
-    letter-spacing: 0.01em;
+    padding: 8px 0;
+    white-space: nowrap;
   }
   .top-links a:hover { color: var(--iris); }
+  .top-links a.pill {
+    color: #fff; background: var(--ink); padding: 9px 16px; border-radius: 999px; font-weight: 500;
+  }
+  .top-links a.pill:hover { background: var(--iris-deep); color: #fff; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--sans); font-size: 15.5px; font-weight: 500;
+    text-decoration: none; line-height: 1;
+    padding: 14px 20px; border-radius: 12px;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #000; }
+  .btn-line { background: transparent; color: var(--ink); border-color: var(--rule); }
+  .btn-line:hover { border-color: var(--ink); }
+
+  /* PHONE */
+  .phone {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1206 / 2622;
+    border-radius: 13.5% / 6.2%;
+    background: #0E0C12;
+    padding: 2.6%;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.08) inset,
+      0 1px 2px rgba(20, 12, 40, 0.3),
+      0 30px 60px -28px rgba(20, 12, 40, 0.55);
+  }
+  .phone img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    border-radius: 11.2% / 5.1%;
+    background: #1b1820;
+  }
 
   /* HERO */
-  .hero {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 56px) clamp(40px, 6vw, 72px);
+  .hero { padding: clamp(44px, 7vw, 92px) 0 clamp(36px, 5vw, 64px); }
+  .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .kicker {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--iris);
-    margin-bottom: 26px;
-  }
-  .hero h1 {
-    font-size: clamp(42px, 6.6vw, 78px);
-    font-weight: 380;
-    max-width: 12ch;
-    margin-bottom: 28px;
-  }
-  .hero h1 em {
-    font-style: italic;
-    font-weight: 450;
-    color: var(--iris);
-  }
-  .hero-sub {
-    font-size: clamp(16px, 1.5vw, 18px);
-    color: var(--ink-soft);
-    max-width: 46ch;
-    line-height: 1.72;
-  }
-  .hero-sub strong { font-weight: 500; color: var(--ink); }
-
-  /* index card */
-  .index-card {
-    border: 1px solid var(--rule);
-    background: var(--card);
-    border-radius: 14px;
-    padding: 22px 22px 10px;
-    box-shadow: 0 1px 0 var(--rule-soft), 0 18px 40px -28px rgba(62, 40, 128, 0.25);
-    margin-top: 14px;
-  }
-  .index-card .lbl {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--rule-soft);
-    display: block;
-  }
-  .index-row {
-    display: flex; align-items: baseline; gap: 14px;
-    padding: 15px 2px;
-    border-bottom: 1px solid var(--rule-soft);
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .index-row:last-child { border-bottom: 0; }
-  .index-row .no {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px;
-    color: var(--ink-faint);
-    flex: none;
-  }
-  .index-row .nm {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    font-size: 20px;
-    font-weight: 450;
-    letter-spacing: -0.01em;
-  }
-  .index-row .what {
-    margin-left: auto;
-    font-size: 12.5px;
-    color: var(--ink-faint);
-    text-align: right;
-  }
-  .index-row:hover .nm { color: var(--iris); }
-  .index-row:hover .no { color: var(--iris); }
-
-  /* ENTRIES */
-  .entries { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px) 24px; }
-  .entry {
-    padding: clamp(44px, 6vw, 76px) 0;
-    border-top: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 72px);
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    gap: clamp(28px, 5vw, 64px);
     align-items: center;
   }
-  .entry-copy .no {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  .kicker {
+    font-family: var(--mono);
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 20px;
-    display: flex; align-items: center; gap: 10px;
+    color: var(--iris);
+    margin-bottom: 22px;
   }
-  .entry-copy .no::after { content: ""; height: 1px; width: 44px; background: currentColor; opacity: 0.4; }
-  .entry-copy h2 {
-    font-size: clamp(30px, 3.8vw, 44px);
-    font-weight: 420;
-    margin-bottom: 18px;
-    max-width: 16ch;
+  .hero h1 {
+    font-size: clamp(42px, 6.2vw, 76px);
+    margin-bottom: 24px;
   }
-  .entry-copy h2 em { font-style: italic; font-weight: 460; }
-  .entry-copy p {
+  .hero h1 em { font-style: italic; color: var(--iris); }
+  .hero-sub {
+    font-size: clamp(17px, 1.6vw, 19.5px);
     color: var(--ink-soft);
-    max-width: 52ch;
-    margin-bottom: 14px;
+    max-width: 44ch;
   }
-  .entry-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; align-items: baseline; }
-  .entry-links a {
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    padding-bottom: 2px;
-    border-bottom: 1px solid currentColor;
-  }
-  .entry-links a:hover { border-bottom-width: 2px; }
-  .entry-links .store {
-    font-weight: 400;
-    color: var(--ink-soft);
-    border-bottom-color: var(--rule);
-  }
-  .entry-links .store:hover { color: var(--ink); }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .hero-note { margin-top: 18px; font-size: 14px; color: var(--ink-faint); }
 
-  .entry.casa .no, .entry.casa .entry-links a:first-child, .entry.casa h2 em { color: var(--clay); }
-  .entry.cellar .no, .entry.cellar .entry-links a:first-child, .entry.cellar h2 em { color: var(--gold-dim); }
-  .entry.bono .no, .entry.bono .entry-links a:first-child, .entry.bono h2 em { color: var(--teal); }
-  .entry.caddy .no, .entry.caddy .entry-links a:first-child, .entry.caddy h2 em { color: var(--fern); }
-  .entry.cation .no, .entry.cation .entry-links a:first-child, .entry.cation h2 em { color: var(--lagoon); }
-  .entry.cation .entry-links a:first-child:hover { color: var(--lagoon-deep); }
-  .entry.casa .entry-links a:first-child:hover { color: var(--clay-deep); }
-  .entry.bono .entry-links a:first-child:hover { color: var(--teal-deep); }
-  .entry.caddy .entry-links a:first-child:hover { color: var(--fern-deep); }
-
-  .vignette-note {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-top: 12px;
-  }
-
-  /* vignette: casa ledger */
-  .ledger {
-    background: var(--card);
-    border: 1px solid rgba(160, 82, 45, 0.25);
-    border-radius: 14px;
-    padding: 22px 24px 8px;
-    box-shadow: 0 1px 0 rgba(160, 82, 45, 0.08), 0 20px 44px -30px rgba(126, 63, 33, 0.35);
-  }
-  .ledger .cap {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--clay);
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(160, 82, 45, 0.18);
-    display: flex; justify-content: space-between; gap: 10px;
-  }
-  .job {
+  .fan {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 6px 18px;
-    align-items: baseline;
-    padding: 13px 0;
-    border-bottom: 1px dashed rgba(160, 82, 45, 0.18);
-    font-size: 14.5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: center;
+    padding: 4% 2%;
   }
-  .job:last-of-type { border-bottom: 0; }
-  .job .t { color: var(--ink); }
-  .job .cost, .job .when {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12.5px;
-    color: var(--clay-deep);
-    white-space: nowrap;
+  .fan .phone:nth-child(1) { transform: translateX(14%) rotate(-7deg) scale(0.9); z-index: 1; }
+  .fan .phone:nth-child(2) { transform: scale(1.08); z-index: 3; }
+  .fan .phone:nth-child(3) { transform: translateX(-14%) rotate(7deg) scale(0.9); z-index: 2; }
+  .fan::before {
+    content: ""; position: absolute; inset: 8% 4% 4%;
+    background: radial-gradient(ellipse at 50% 55%, rgba(86, 56, 168, 0.20), transparent 68%);
+    z-index: 0;
   }
-  .job .when { color: var(--ink-faint); }
-  .job.done .t { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgba(160, 82, 45, 0.4); }
-  .job.done .cost { color: var(--ink-faint); }
 
-  /* vignette: cellar card */
-  .cellar-card {
-    background:
-      radial-gradient(ellipse 90% 60% at 80% 0%, rgba(122, 26, 40, 0.25), transparent 60%),
-      linear-gradient(170deg, var(--cellar-2), var(--cellar));
-    border: 1px solid rgba(212, 171, 106, 0.35);
-    border-radius: 14px;
-    padding: 22px 24px 18px;
-    color: var(--cream);
-    box-shadow: 0 24px 48px -30px rgba(23, 16, 9, 0.8);
-  }
-  .cellar-card .cap {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(212, 171, 106, 0.22);
-    display: flex; justify-content: space-between; gap: 10px;
-  }
-  .bottle-row {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    padding: 13px 0;
-    border-bottom: 1px solid rgba(212, 171, 106, 0.14);
-  }
-  .bottle-row .w {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    font-style: italic;
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-  .bottle-row .win {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px;
-    color: var(--gold);
-    white-space: nowrap;
-  }
-  .bar-line {
-    padding: 14px 0 2px;
+  /* PICKER */
+  .picker { padding: clamp(8px, 2vw, 20px) 0 clamp(44px, 6vw, 72px); }
+  .picker-head {
     display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px;
   }
-  .bar-line .w {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    font-style: italic;
-    font-size: 17px;
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint);
   }
-  .bar-line .win {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px;
-    color: rgba(244, 231, 196, 0.75);
+  .picker-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;
   }
-  .bar-line .win b { color: var(--gold); font-weight: 500; }
-
-  /* vignette: probono pledge */
-  .pledge {
+  .pick {
+    display: flex; flex-direction: column; gap: 12px;
     background: var(--card);
-    border: 1px solid rgba(13, 107, 92, 0.3);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 1px 0 rgba(13, 107, 92, 0.08), 0 20px 44px -30px rgba(10, 83, 71, 0.35);
+    border: 1px solid var(--rule-soft);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    text-decoration: none; color: var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .pledge .cap {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--teal);
-    padding: 18px 24px 12px;
-    border-bottom: 1px solid rgba(13, 107, 92, 0.15);
-    display: flex; justify-content: space-between; gap: 10px;
+  .pick:hover {
+    transform: translateY(-3px);
+    border-color: var(--rule);
+    box-shadow: 0 18px 36px -24px rgba(62, 40, 128, 0.35);
   }
-  .pledge-body { padding: 18px 24px 20px; }
-  .pledge-line {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    font-size: 21px;
-    font-weight: 420;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
-  }
-  .pledge-line .amt {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 15px;
-    color: var(--teal);
-    font-weight: 500;
-  }
-  .pledge-sub { font-size: 13.5px; color: var(--ink-soft); }
-  .pledge-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 13px 24px;
-    background: var(--teal-wash);
-    border-top: 1px solid rgba(13, 107, 92, 0.15);
-  }
-  .pledge-foot .mark {
-    font-size: 13px; font-weight: 500; color: var(--teal-deep);
-  }
-  .pledge-foot .direct {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--teal);
+  .pick img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .pick .nm { font-family: var(--serif); font-size: 21px; letter-spacing: -0.015em; line-height: 1.1; }
+  .pick .what { font-size: 14.5px; color: var(--ink-soft); line-height: 1.45; }
+  .pick .where {
+    margin-top: auto; padding-top: 6px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);
   }
 
-  /* vignette: caddy bag check */
-  .bagcheck {
-    background: var(--card);
-    border: 1px solid rgba(62, 107, 51, 0.28);
-    border-radius: 14px;
-    padding: 22px 24px 8px;
-    box-shadow: 0 1px 0 rgba(62, 107, 51, 0.08), 0 20px 44px -30px rgba(46, 82, 38, 0.35);
-  }
-  .bagcheck .cap {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fern);
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(62, 107, 51, 0.18);
-    display: flex; justify-content: space-between; gap: 10px;
-  }
-  .gear {
+  /* APP SECTIONS */
+  .apps { display: grid; gap: clamp(20px, 3vw, 32px); padding-bottom: clamp(40px, 6vw, 72px); }
+  .app {
+    --accent: var(--iris); --accent-deep: var(--iris-deep); --tint: var(--wash);
+    --fg: var(--ink); --fg-soft: var(--ink-soft); --line: rgba(33, 26, 46, 0.12);
+    background: var(--tint);
+    color: var(--fg);
+    border-radius: 28px;
+    padding: clamp(28px, 4.5vw, 60px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 6px 18px;
-    align-items: baseline;
-    padding: 13px 0;
-    border-bottom: 1px dashed rgba(62, 107, 51, 0.18);
-    font-size: 14.5px;
-  }
-  .gear:last-of-type { border-bottom: 0; }
-  .gear .t { color: var(--ink); }
-  .gear .st, .gear .when {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12.5px;
-    color: var(--fern-deep);
-    white-space: nowrap;
-  }
-  .gear .when { color: var(--ink-faint); }
-  .gear.done .t { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgba(62, 107, 51, 0.4); }
-  .gear.done .st { color: var(--ink-faint); }
-
-  /* maication: a phone shot as an image rather than an inline vignette */
-  .entry-shot {
-    display: block; width: 100%; max-width: 280px; margin: 0 auto; height: auto;
-    border: 1px solid rgba(38, 92, 90, 0.28); border-radius: 22px;
-    box-shadow: 0 1px 0 rgba(38, 92, 90, 0.08), 0 20px 44px -30px rgba(30, 74, 72, 0.4);
-    -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent);
-  }
-  /* vignette: maication memo */
-  .memo {
-    background: var(--card);
-    border: 1px solid rgba(38, 92, 90, 0.28);
-    border-radius: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
     overflow: hidden;
-    box-shadow: 0 1px 0 rgba(38, 92, 90, 0.08), 0 20px 44px -30px rgba(30, 74, 72, 0.4);
   }
-  .memo .day {
-    background: linear-gradient(135deg, var(--night), var(--night-2) 70%, #6D83EF);
-    color: #fff; padding: 18px 22px 16px;
+  .app.flip .app-copy { order: 2; }
+  .app.flip .app-vis { order: 1; }
+  .app.casa   { --accent: var(--clay);  --accent-deep: var(--clay-deep);  --tint: var(--clay-wash); }
+  .app.bono   { --accent: var(--teal);  --accent-deep: var(--teal-deep);  --tint: var(--teal-wash); }
+  .app.cation { --accent: var(--lagoon);--accent-deep: var(--lagoon-deep);--tint: var(--lagoon-wash); }
+  .app.cellar {
+    --accent: var(--gold); --accent-deep: #E3C48E; --fg: var(--cream); --fg-soft: rgba(244, 231, 196, 0.82);
+    --line: rgba(212, 171, 106, 0.24);
+    background:
+      radial-gradient(ellipse 80% 60% at 85% 0%, rgba(122, 26, 40, 0.38), transparent 62%),
+      linear-gradient(170deg, var(--cellar-2), var(--cellar));
   }
-  .memo .day .cap {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8;
-    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  .app.caddy {
+    --accent: #B9D49A; --accent-deep: #D3E6BC; --fg: #F3F5EC; --fg-soft: rgba(243, 245, 236, 0.84);
+    --line: rgba(185, 212, 154, 0.24);
+    background:
+      radial-gradient(ellipse 70% 60% at 10% 0%, rgba(62, 107, 51, 0.5), transparent 62%),
+      linear-gradient(165deg, #17301F, #0F2318);
   }
-  .memo .day .h {
-    font-family: 'Instrument Sans', system-ui, sans-serif; font-style: italic;
-    font-size: 21px; margin-top: 6px; letter-spacing: -0.01em;
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .app-head img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .app-head .nm { font-family: var(--serif); font-size: 24px; letter-spacing: -0.015em; line-height: 1.1; }
+  .app-head .where {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-top: 4px;
   }
-  .memo .day p { font-size: 13px; opacity: 0.9; margin-top: 6px; line-height: 1.5; }
-  .memo .day p b { font-weight: 600; }
-  .memo .row {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
-    padding: 11px 22px; border-top: 1px solid rgba(38, 92, 90, 0.12); font-size: 14px;
+  .app.casa .app-head .where, .app.bono .app-head .where, .app.cation .app-head .where { color: var(--accent-deep); }
+  .app h2 { font-size: clamp(30px, 3.7vw, 46px); margin-bottom: 16px; max-width: 17ch; }
+  .app h2 em { font-style: italic; color: var(--accent); }
+  .app.casa h2 em, .app.bono h2 em, .app.cation h2 em { color: var(--accent-deep); }
+  .app-lede { color: var(--fg-soft); max-width: 50ch; }
+  .feats { list-style: none; margin: 22px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .feats li {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start;
+    padding: 13px 0; border-bottom: 1px solid var(--line);
+    font-size: 15.5px; line-height: 1.5; color: var(--fg-soft);
   }
-  .memo .row .t { font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 12px; color: var(--lagoon); }
-  .memo .row .s { display: block; font-size: 12px; color: var(--ink-faint); }
-  .memo .row .st {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 3px 8px; border-radius: 999px; background: #E5F3EC; color: #166448; white-space: nowrap;
-  }
-  .memo .row .st.held { background: #FDF1DF; color: #8A5A13; }
+  .feats li b { color: var(--fg); font-weight: 600; }
+  .feats svg { width: 18px; height: 18px; margin-top: 3px; color: var(--accent); }
+  .app.casa .feats svg, .app.bono .feats svg, .app.cation .feats svg { color: var(--accent-deep); }
+  .app-price { margin-top: 18px; font-size: 14.5px; color: var(--fg-soft); }
+  .app-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .app .btn-dark { background: var(--fg); color: var(--tint); }
+  .app.cellar .btn-dark { background: var(--gold); color: #1B1207; }
+  .app.cellar .btn-dark:hover { background: #E3C48E; }
+  .app.caddy .btn-dark { background: #B9D49A; color: #10241A; }
+  .app.caddy .btn-dark:hover { background: #D3E6BC; }
+  .app.casa .btn-dark:hover, .app.bono .btn-dark:hover, .app.cation .btn-dark:hover { background: #000; }
+  .app .btn-line { color: var(--fg); border-color: var(--line); }
+  .app .btn-line:hover { border-color: var(--fg); }
 
-  /* STUDIO NOTE */
-  .studio {
-    border-top: 1px solid var(--rule);
-    background: var(--wash);
+  .duo { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 26px); max-width: 520px; margin: 0 auto; width: 100%; }
+  .duo .phone:nth-child(1) { transform: translateY(-4%); }
+  .duo .phone:nth-child(2) { transform: translateY(4%); }
+  .ledger {
+    background: var(--card); border: 1px solid rgba(160, 82, 45, 0.22); border-radius: 20px;
+    padding: 22px 24px 6px; max-width: 440px; margin: 0 auto;
+    box-shadow: 0 30px 60px -34px rgba(126, 63, 33, 0.45);
   }
-  .studio-inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 56px);
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(24px, 4vw, 64px);
+  .ledger .cap, .ledger .tot {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--clay-deep); display: flex; justify-content: space-between; gap: 10px;
   }
-  .studio h2 {
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 420;
-    max-width: 14ch;
+  .ledger .cap { padding-bottom: 12px; border-bottom: 1px solid rgba(160, 82, 45, 0.18); }
+  .ledger .tot { padding: 14px 0 16px; }
+  .job {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+    padding: 14px 0; border-bottom: 1px dashed rgba(160, 82, 45, 0.2); font-size: 15.5px;
   }
-  .studio h2 em { font-style: italic; color: var(--iris); }
-  .studio p { color: var(--ink-soft); max-width: 56ch; margin-bottom: 14px; }
-  .studio p:last-child { margin-bottom: 0; }
-  .studio a { color: var(--iris-deep); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
-  .studio a:hover { border-bottom-color: var(--iris); }
+  .job .t { color: var(--ink); }
+  .job .t small { display: block; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+  .job .cost { font-family: var(--mono); font-size: 13.5px; color: var(--clay-deep); white-space: nowrap; }
+  .shot-note {
+    text-align: center; margin-top: clamp(20px, 3vw, 34px);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--fg-soft); opacity: 0.85;
+  }
+  .web-shot {
+    display: block; width: 100%; max-width: 300px; margin: 0 auto;
+    border: 1px solid rgba(38, 92, 90, 0.28); border-radius: 24px;
+    box-shadow: 0 30px 60px -30px rgba(30, 74, 72, 0.5);
+  }
 
-  /* ON THE WEB — Regatta HQ */
+  /* PRINCIPLES */
+  .principles { padding: clamp(36px, 6vw, 72px) 0; border-top: 1px solid var(--rule); }
+  .principles h2 { font-size: clamp(28px, 3.4vw, 40px); max-width: 20ch; margin-bottom: clamp(24px, 4vw, 40px); }
+  .principles h2 em { font-style: italic; color: var(--iris); }
+  .p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); }
+  .p-item { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .p-item h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: -0.005em; line-height: 1.3; margin-bottom: 8px; }
+  .p-item p { color: var(--ink-soft); font-size: 15.5px; }
+
+  /* REGATTA */
   .web {
-    border-top: 1px solid var(--rule);
     background:
       radial-gradient(ellipse 70% 80% at 12% 0%, rgba(18, 73, 111, 0.55), transparent 60%),
       linear-gradient(160deg, var(--river) 0%, var(--river-deep) 100%);
     color: #EAF1F6;
-  }
-  .web-inner {
-    max-width: 1140px; margin: 0 auto;
-    padding: clamp(48px, 7vw, 84px) clamp(20px, 5vw, 56px);
+    border-radius: 28px;
+    padding: clamp(28px, 4.5vw, 60px);
     display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: clamp(28px, 5vw, 64px); align-items: center;
   }
-  .web .eyebrow {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--buoy);
-    display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
-  }
+  .web .eyebrow { color: var(--buoy); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
   .web .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--buoy); display: inline-block; }
-  .web h2 {
-    font-size: clamp(28px, 3.6vw, 42px); font-weight: 420; color: #fff; max-width: 15ch; margin-bottom: 16px;
-  }
+  .web h2 { font-size: clamp(28px, 3.5vw, 42px); color: #fff; max-width: 16ch; margin-bottom: 16px; }
   .web h2 em { font-style: normal; color: var(--buoy); }
-  .web p { color: rgba(234, 241, 246, 0.9); max-width: 50ch; margin-bottom: 14px; }
+  .web p { color: rgba(234, 241, 246, 0.9); max-width: 50ch; margin-bottom: 12px; }
   .web p strong { color: #fff; font-weight: 600; }
-  .web-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; align-items: baseline; }
-  .web-links a.visit {
-    font-size: 14.5px; font-weight: 500; text-decoration: none; color: #fff;
-    padding: 11px 20px; border-radius: 6px; background: var(--buoy);
-  }
-  .web-links a.visit:hover { background: var(--buoy-deep); }
+  .web-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; align-items: center; }
+  .web .btn-dark { background: var(--buoy); color: #fff; }
+  .web .btn-dark:hover { background: #E64A12; }
   .web-links .soon {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: rgba(234, 241, 246, 0.65);
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(234, 241, 246, 0.7);
   }
-  /* lane-row vignette — Regatta HQ's signature device */
   .lanes {
     border: 1px solid rgba(234, 241, 246, 0.16);
-    border-radius: 14px; overflow: hidden;
+    border-radius: 16px; overflow: hidden;
     background: rgba(0, 0, 0, 0.18);
     box-shadow: 0 24px 48px -30px rgba(8, 24, 40, 0.7);
   }
@@ -558,20 +380,13 @@
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
     padding: 16px 20px 14px; border-bottom: 1px solid rgba(234, 241, 246, 0.12);
   }
-  .lanes .cap .t {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(234, 241, 246, 0.8);
-  }
+  .lanes .cap .t { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(234, 241, 246, 0.8); }
   .lanes .cap .live {
     display: inline-flex; align-items: center; gap: 7px;
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
     color: #fff; background: var(--buoy); padding: 4px 10px; border-radius: 999px;
   }
-  .lanes .cap .live .pulse {
-    width: 6px; height: 6px; border-radius: 50%; background: #fff;
-    box-shadow: 0 0 0 0 rgba(255,255,255,0.7); animation: lanepulse 1.8s infinite;
-  }
+  .lanes .cap .live .pulse { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: lanepulse 1.8s infinite; }
   @keyframes lanepulse {
     0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
     70% { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
@@ -582,77 +397,79 @@
     gap: 5px 14px; align-items: baseline;
     padding: 12px 20px; border-bottom: 1px solid rgba(234, 241, 246, 0.08);
   }
-  .lane:last-of-type { border-bottom: 0; }
-  .lane .ln {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px; color: rgba(234, 241, 246, 0.5); text-align: center;
-  }
+  .lane .ln { font-family: var(--mono); font-size: 12px; color: rgba(234, 241, 246, 0.55); text-align: center; }
   .lane .crew { color: #fff; font-size: 15px; }
-  .lane .time {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 13px; color: #EAF1F6; white-space: nowrap;
-  }
-  .lane .pl {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 12px; color: rgba(234, 241, 246, 0.55); white-space: nowrap;
-  }
+  .lane .time { font-family: var(--mono); font-size: 13px; color: #EAF1F6; white-space: nowrap; }
+  .lane .pl { font-family: var(--mono); font-size: 12px; color: rgba(234, 241, 246, 0.6); white-space: nowrap; }
   .lane.lead .ln, .lane.lead .pl { color: var(--buoy); }
   .lane.lead .time { color: #fff; font-weight: 500; }
   .lanes .foot {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
-    color: rgba(234, 241, 246, 0.45); padding: 12px 20px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(234, 241, 246, 0.55); padding: 12px 20px;
   }
 
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--rule);
-    background: var(--paper);
+  /* STUDIO */
+  .studio { margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); background: var(--wash); }
+  .studio-inner {
+    padding-top: clamp(48px, 7vw, 84px); padding-bottom: clamp(48px, 7vw, 84px);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 64px); align-items: start;
   }
+  .studio h2 { font-size: clamp(28px, 3.4vw, 40px); max-width: 13ch; }
+  .studio h2 em { font-style: italic; color: var(--iris); }
+  .studio p { color: var(--ink-soft); max-width: 56ch; margin-bottom: 14px; }
+  .studio .btn { margin-top: 10px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--rule); background: var(--paper); }
   .foot-inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 56px) 28px;
+    padding-top: clamp(40px, 6vw, 64px); padding-bottom: 28px;
     display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap;
   }
   .foot-brand .wordmark { font-size: 22px; }
-  .foot-brand p {
-    font-size: 13px; color: var(--ink-faint); max-width: 30ch; margin-top: 10px; line-height: 1.6;
-  }
-  .foot-cols { display: flex; gap: clamp(36px, 6vw, 88px); flex-wrap: wrap; }
+  .foot-brand p { font-size: 14px; color: var(--ink-faint); max-width: 30ch; margin-top: 10px; line-height: 1.6; }
+  .foot-cols { display: flex; gap: clamp(32px, 6vw, 80px); flex-wrap: wrap; }
   .foot-col .h {
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 14px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 12px;
   }
-  .foot-col a {
-    display: block; font-size: 14px; color: var(--ink-soft);
-    text-decoration: none; padding: 4px 0;
-  }
+  .foot-col a { display: block; font-size: 14.5px; color: var(--ink-soft); text-decoration: none; padding: 5px 0; }
   .foot-col a:hover { color: var(--iris); }
   .foot-bottom {
-    max-width: 1140px; margin: 0 auto;
-    padding: 20px clamp(20px, 5vw, 56px) 32px;
+    padding-top: 20px; padding-bottom: 32px;
     border-top: 1px solid var(--rule-soft);
     display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    font-size: 12.5px; color: var(--ink-faint);
+    font-size: 13px; color: var(--ink-faint);
   }
-  .foot-bottom .mono { font-size: 11px; }
+  .foot-bottom .mono { font-family: var(--mono); font-size: 11.5px; }
 
-  @media (max-width: 880px) {
-    .hero { grid-template-columns: 1fr; }
-    .index-card { margin-top: 0; max-width: 460px; }
-    .entry { grid-template-columns: 1fr; gap: 26px; }
-    .entry-vis { order: 2; }
-    .entry-copy { order: 1; }
-    .studio-inner { grid-template-columns: 1fr; }
-    .web-inner { grid-template-columns: 1fr; }
-    .web-vis { order: 2; }
+  @media (max-width: 1000px) {
+    .picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 560px) {
-    .top-links { display: none; }
-    .job { grid-template-columns: 1fr auto; }
-    .job .when { grid-column: 1 / -1; margin-top: -4px; }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .fan { max-width: 520px; margin: 0 auto; width: 100%; }
+    .app, .web { grid-template-columns: 1fr; }
+    .app.flip .app-copy { order: 1; }
+    .app.flip .app-vis { order: 2; }
+    .studio-inner { grid-template-columns: 1fr; }
+    .p-grid { grid-template-columns: 1fr; }
+    .top-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 0; row-gap: 2px; }
+    .top-links {
+      width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad);
+      overflow-x: auto; scrollbar-width: none; gap: 20px;
+    }
+    .top-links::-webkit-scrollbar { display: none; }
+    .top-links a { padding: 10px 0 12px; }
+    .top-links a.pill { display: none; }
+    html { scroll-padding-top: 112px; }
+  }
+  @media (max-width: 600px) {
+    .picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pick:last-child { grid-column: 1 / -1; }
+    .app, .web { border-radius: 22px; }
+    .wrap.bleed { padding-left: 12px; padding-right: 12px; }
+    .btn { padding: 14px 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -661,223 +478,239 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#apps">Skip to the apps</a>
 
-<nav class="top">
-  <a class="wordmark" href="/">mai<span class="dot">·</span>software</a>
-  <div class="top-links">
-    <a href="/maicasa/">Maicasa</a>
-    <a href="/maicellar/">MaiCellar</a>
-    <a href="/probono/">ProBono</a>
-    <a href="/maicaddy/">MaiCaddy</a>
-    <a href="/maication/">MaiCation</a>
-    <a href="/regattahq/">Regatta HQ</a>
-    <a href="/privacy/">Privacy</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="/">mai<span class="dot">·</span>software</a>
+    <div class="top-links">
+      <a href="#maicasa">Maicasa</a>
+      <a href="#maicellar">MaiCellar</a>
+      <a href="#probono">ProBono</a>
+      <a href="#maicaddy">MaiCaddy</a>
+      <a href="#maication">MaiCation</a>
+      <a href="#regattahq">Regatta HQ</a>
+      <a class="pill" href="mailto:support@maisoftware.app">Get in touch</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div>
-    <p class="kicker">An independent Australian studio</p>
-    <h1>Software for the things you <em>keep</em>.</h1>
-    <p class="hero-sub">Mai Software makes careful record-keepers: four for iPhone and one for the browser. <strong>The house</strong> and its upkeep, <strong>the cellar</strong> and the bar beside it, <strong>the giving</strong> you've promised yourself, <strong>the golf bag</strong> and its gear, and <strong>the family trip</strong> from first idea to the day itself.</p>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">An independent Australian studio</p>
+      <h1>Software for the things you <em>keep</em>.</h1>
+      <p class="hero-sub">Five careful apps for the parts of life worth looking after: the house, the cellar, the giving you've promised yourself, the golf bag and the family trip.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#apps">See the apps</a>
+        <a class="btn btn-line" href="#studio">About the studio</a>
+      </div>
+      <p class="hero-note">Four for iPhone, one for the browser. Every one is free to start.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="phone"><img src="/assets/shots/maicellar-pair.webp" width="603" height="1311" alt="" decoding="async"></div>
+      <div class="phone"><img src="/assets/shots/maicaddy-bag.webp" width="603" height="1311" alt="" fetchpriority="high"></div>
+      <div class="phone"><img src="/assets/shots/probono-home.webp" width="603" height="1311" alt="" decoding="async"></div>
+    </div>
   </div>
-  <aside class="index-card" aria-label="App index">
-    <span class="lbl">The apps — five entries</span>
-    <a class="index-row" href="#maicasa">
-      <span class="no">01</span>
-      <span class="nm">Maicasa</span>
-      <span class="what">the home</span>
-    </a>
-    <a class="index-row" href="#maicellar">
-      <span class="no">02</span>
-      <span class="nm">MaiCellar</span>
-      <span class="what">cellar &amp; bar</span>
-    </a>
-    <a class="index-row" href="#probono">
-      <span class="no">03</span>
-      <span class="nm">ProBono</span>
-      <span class="what">giving</span>
-    </a>
-    <a class="index-row" href="#maicaddy">
-      <span class="no">04</span>
-      <span class="nm">MaiCaddy</span>
-      <span class="what">golf gear</span>
-    </a>
-    <a class="index-row" href="#maication">
-      <span class="no">05</span>
-      <span class="nm">MaiCation</span>
-      <span class="what">the family trip</span>
-    </a>
-  </aside>
 </header>
 
-<main class="entries">
-
-  <article class="entry casa" id="maicasa">
-    <div class="entry-copy">
-      <p class="no">Entry 01 · Maicasa</p>
-      <h2>The home, finally <em>under control</em>.</h2>
-      <p>Maicasa is a home manager for owners and landlords. It works out which jobs are worth doing first, builds the list from a scan of your property, plans the budget, and keeps track of what's inside.</p>
-      <p>Quotes, tradies, due dates and costs live in one record instead of a drawer of paper.</p>
-      <div class="entry-links">
-        <a href="/maicasa/">Visit Maicasa</a>
-        <a class="store" href="https://apps.apple.com/au/app/maicasa-home-manager/id6763749559">App Store ↗</a>
-      </div>
+<section class="picker" id="apps" aria-label="The apps">
+  <div class="wrap">
+    <div class="picker-head">
+      <p class="eyebrow">The apps</p>
     </div>
-    <div class="entry-vis">
-      <div class="ledger">
-        <div class="cap"><span>Jobs — this winter</span><span>budget</span></div>
-        <div class="job">
-          <span class="t">Clean gutters before the rain</span>
-          <span class="cost">$280 quoted</span>
-          <span class="when">Sat 12 Jul</span>
-        </div>
-        <div class="job">
-          <span class="t">Service the ducted heating</span>
-          <span class="cost">$190 budget</span>
-          <span class="when">by August</span>
-        </div>
-        <div class="job done">
-          <span class="t">Replace smoke-alarm batteries</span>
-          <span class="cost">$14 spent</span>
-          <span class="when">done</span>
-        </div>
-      </div>
-      <p class="vignette-note">Example records — not live data</p>
-    </div>
-  </article>
-
-  <article class="entry cellar" id="maicellar">
-    <div class="entry-vis">
-      <div class="cellar-card">
-        <div class="cap"><span>The cellar book</span><span>drink window</span></div>
-        <div class="bottle-row">
-          <span class="w">2021 Yarra Valley Chardonnay</span>
-          <span class="win">2025–2028</span>
-        </div>
-        <div class="bottle-row">
-          <span class="w">2016 Barossa Shiraz</span>
-          <span class="win">2024–2036</span>
-        </div>
-        <div class="bar-line">
-          <span class="w">Negroni — from your shelf</span>
-          <span class="win">serves <b>2</b> · gin 60 ml · campari 60 ml · vermouth 60 ml</span>
-        </div>
-      </div>
-      <p class="vignette-note">Example records — not live data</p>
-    </div>
-    <div class="entry-copy">
-      <p class="no">Entry 02 · MaiCellar</p>
-      <h2>The cellar book — <em>and the bar</em>.</h2>
-      <p>One app with two sides. The cellar side scans labels to catalogue your wine and keeps each bottle's story: vintage, value, and when it will drink best.</p>
-      <p>The bar side — MaiBar — looks at the spirits you actually own and shows the cocktails you can make tonight, with every measure scaled to the number of drinks.</p>
-      <div class="entry-links">
-        <a href="/maicellar/">Visit MaiCellar</a>
-        <a class="store" href="https://apps.apple.com/au/app/maicellar/id6762577833">App Store ↗</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="entry bono" id="probono">
-    <div class="entry-copy">
-      <p class="no">Entry 03 · ProBono</p>
-      <h2>Give one hour of <em>what you earn</em>.</h2>
-      <p>ProBono asks a single thing: pledge the value of one working hour — each week, fortnight or month — to a cause you choose. It reminds you when the day arrives and keeps your record straight.</p>
-      <p>The money never passes through the app. You give directly to the charity, and that's by design.</p>
-      <div class="entry-links">
-        <a href="/probono/">Visit ProBono</a>
-        <a class="store" href="https://apps.apple.com/au/app/probono/id6762084984">App Store ↗</a>
-      </div>
-    </div>
-    <div class="entry-vis">
-      <div class="pledge">
-        <div class="cap"><span>Your pledge</span><span>1 hour · monthly</span></div>
-        <div class="pledge-body">
-          <p class="pledge-line">First Friday — set aside <span class="amt">1 hr's pay</span></p>
-          <p class="pledge-sub">A reminder to give this month's hour to the cause you chose.</p>
-        </div>
-        <div class="pledge-foot">
-          <span class="mark">Mark as given ✓</span>
-          <span class="direct">paid direct to the charity</span>
-        </div>
-      </div>
-      <p class="vignette-note">Example reminder — not live data</p>
-    </div>
-  </article>
-
-  <article class="entry caddy" id="maicaddy">
-    <div class="entry-vis">
-      <div class="bagcheck">
-        <div class="cap"><span>Bag check — 12 items</span><span>wear</span></div>
-        <div class="gear">
-          <span class="t">Regrip the 7-iron — grip at 82%</span>
-          <span class="st">due now</span>
-          <span class="when">this week</span>
-        </div>
-        <div class="gear">
-          <span class="t">Glove stretching — order a spare</span>
-          <span class="st">soon</span>
-          <span class="when">~6 rounds</span>
-        </div>
-        <div class="gear done">
-          <span class="t">Clean the wedge grooves</span>
-          <span class="st">done</span>
-          <span class="when">Sun 5 Jul</span>
-        </div>
-      </div>
-      <p class="vignette-note">Example records — not live data</p>
-    </div>
-    <div class="entry-copy">
-      <p class="no">Entry 04 · MaiCaddy</p>
-      <h2>The golf bag, <em>looked after</em>.</h2>
-      <p>MaiCaddy tracks the wear on your grips, gloves and wedge grooves from how much you actually play — rounds and range buckets both count — and speaks up only when a club genuinely needs a hand.</p>
-      <p>It keeps each club's record and value too, so the whole bag doubles as a ready-made insurance list.</p>
-      <div class="entry-links">
-        <a href="/maicaddy/">Visit MaiCaddy</a>
-        <a class="store" href="https://apps.apple.com/au/app/maicaddy/id6787425314">App Store ↗</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="entry cation" id="maication">
-    <div class="entry-copy">
-      <p class="no">Entry 05 · MaiCation · on the web</p>
-      <h2>The family trip, from loose ideas to the day itself.</h2>
-      <p>MaiCation lets a trip stay a pile of ideas and reward-seat sightings for as long as it needs to, then hardens it into bookings. It reads the confirmation emails you already have, keeps the passports in an encrypted vault, and sends a memo the evening before saying what's happening next. The assistant can suggest changes, but it never books anything itself.</p>
-      <p>Every price says when it was seen. It runs in the browser, so there's nothing to install, and everyone in the family signs in to the same trip. Free for most families; an A$19 pass adds a trip's worth of questions.</p>
-      <div class="entry-links">
-        <a href="/maication/">Visit MaiCation</a>
-        <a class="store" href="https://holiday.maisoftware.app/signup">Start free ↗</a>
-        <a class="store" href="/maication/pricing/">Pricing</a>
-      </div>
-    </div>
-    <div class="entry-vis">
-      <img class="entry-shot" src="/maication/assets/memo-phone-short.webp" width="780" height="1448" alt="MaiCation's day page on a phone: Monday 7 September in Paris, the day's bookings with their references, and the daily memo.">
-      <p class="vignette-note">Example day page — not live data</p>
-    </div>
-  </article>
-
-</main>
-
-<section class="studio">
-  <div class="studio-inner">
-    <h2>A small studio, <em>on purpose</em>.</h2>
-    <div>
-      <p>Mai Software is an independent studio in Australia. We build small, careful apps — for iPhone, and now for the browser — and maintain them ourselves: the same people who write the code answer the support mail.</p>
-      <p>If something's broken, confusing, or you wish it existed, write to <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
+    <div class="picker-grid">
+      <a class="pick" href="#maicasa">
+        <img src="/assets/icons/maicasa.webp" width="96" height="96" alt="">
+        <span class="nm">Maicasa</span>
+        <span class="what">Home jobs, budget and contents in one place.</span>
+        <span class="where">iPhone</span>
+      </a>
+      <a class="pick" href="#maicellar">
+        <img src="/assets/icons/maicellar.webp" width="96" height="96" alt="">
+        <span class="nm">MaiCellar</span>
+        <span class="what">Your wine cellar, and the bar beside it.</span>
+        <span class="where">iPhone · iPad</span>
+      </a>
+      <a class="pick" href="#probono">
+        <img src="/assets/icons/probono.webp" width="96" height="96" alt="">
+        <span class="nm">ProBono</span>
+        <span class="what">Give an hour of your pay to a cause you choose.</span>
+        <span class="where">iPhone</span>
+      </a>
+      <a class="pick" href="#maicaddy">
+        <img src="/assets/icons/maicaddy.webp" width="96" height="96" alt="">
+        <span class="nm">MaiCaddy</span>
+        <span class="what">Your golf bag, looked after.</span>
+        <span class="where">iPhone · iPad</span>
+      </a>
+      <a class="pick" href="#maication">
+        <img src="/assets/logos/maication-icon.svg" width="96" height="96" alt="">
+        <span class="nm">MaiCation</span>
+        <span class="what">The family trip, from loose ideas to the day itself.</span>
+        <span class="where">In the browser</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="web" id="regattahq" aria-label="Regatta HQ">
-  <div class="web-inner">
+<main class="wrap bleed apps">
+
+  <article class="app casa" id="maicasa">
+    <div class="app-copy">
+      <div class="app-head">
+        <img src="/assets/icons/maicasa.webp" width="96" height="96" alt="">
+        <div><p class="nm">Maicasa</p><p class="where">Home manager · iPhone</p></div>
+      </div>
+      <h2>The home, finally <em>under control</em>.</h2>
+      <p class="app-lede">Maicasa is a home manager for owners and landlords. It researches your property when you set it up, turns what it learns into a list of jobs, and helps you decide which ones this year's budget will cover.</p>
+      <ul class="feats">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Every job in one list.</b> Sort it by priority, timing or cost, and see what each job is likely to run to.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>A maintenance budget.</b> Set a target, choose the jobs, and see spent against planned.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>What's inside.</b> Scan a room to build your inventory and an estimated contents value.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>The people who help.</b> Service providers, quotes and bookings, plus a guide for your housesitter.</span></li>
+      </ul>
+      <p class="app-price">Free to start. The Home plan adds the AI assistant, DIY guides and more scans.</p>
+      <div class="app-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/au/app/maicasa-home-manager/id6763749559"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.84 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.73.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.52.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.01-2.82-1.08-2.84-4.3zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.07-1.13 3.3 1.19.09 2.41-.61 3.16-1.51z"/></svg>Download on the App Store</a>
+        <a class="btn btn-line" href="/maicasa/">More about Maicasa</a>
+      </div>
+    </div>
+    <div class="app-vis">
+      <div class="ledger">
+        <div class="cap"><span>Tasks</span><span>est. cost</span></div>
+        <div class="job"><span class="t">Clean gutters before the storms<small>High priority · summer</small></span><span class="cost">$280</span></div>
+        <div class="job"><span class="t">Service the hot water system<small>Medium priority · autumn</small></span><span class="cost">$190</span></div>
+        <div class="job"><span class="t">Repaint the south fence<small>Low priority · spring</small></span><span class="cost">$650</span></div>
+        <div class="tot"><span>Planned this year</span><span>$1,120</span></div>
+      </div>
+      <p class="shot-note">Example records · not live data</p>
+    </div>
+  </article>
+
+  <article class="app cellar flip" id="maicellar">
+    <div class="app-copy">
+      <div class="app-head">
+        <img src="/assets/icons/maicellar.webp" width="96" height="96" alt="">
+        <div><p class="nm">MaiCellar</p><p class="where">Cellar &amp; bar · iPhone and iPad</p></div>
+      </div>
+      <h2>The cellar book, <em>and the bar</em>.</h2>
+      <p class="app-lede">One app with two sides. The cellar keeps your wine in order and tells you when each bottle should drink best. The bar looks at the spirits you own and shows the cocktails you can make tonight.</p>
+      <ul class="feats">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Scan to add.</b> Photograph a label, several bottles or a delivery invoice, then check what it read.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>See the whole cellar.</b> A rack view or a list, with an estimated drinking window for each wine.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Know what to pour.</b> Type a dish or photograph it, and get a match from the bottles you have.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Cocktails from your shelf.</b> Recipes you can make now, with every measure scaled from one drink to twelve.</span></li>
+      </ul>
+      <p class="app-price">Free with unlimited manual entry and three AI scans. Cellar and Sommelier plans add more.</p>
+      <div class="app-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/au/app/maicellar/id6762577833"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.84 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.73.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.52.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.01-2.82-1.08-2.84-4.3zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.07-1.13 3.3 1.19.09 2.41-.61 3.16-1.51z"/></svg>Download on the App Store</a>
+        <a class="btn btn-line" href="/maicellar/">More about MaiCellar</a>
+      </div>
+    </div>
+    <div class="app-vis">
+      <div class="duo">
+        <div class="phone"><img src="/assets/shots/maicellar-pair.webp" width="603" height="1311" loading="lazy" decoding="async" alt="MaiCellar's Pairing screen: a box to type what you're eating, a camera button, and quick picks such as grilled steak and roast chicken."></div>
+        <div class="phone"><img src="/assets/shots/maicellar-negroni.webp" width="603" height="1311" loading="lazy" decoding="async" alt="MaiCellar's Negroni recipe: marked as one you can make now, with a serves control and each ingredient ticked as in the cabinet."></div>
+      </div>
+      <p class="shot-note">Real screens from the app</p>
+    </div>
+  </article>
+
+  <article class="app bono" id="probono">
+    <div class="app-copy">
+      <div class="app-head">
+        <img src="/assets/icons/probono.webp" width="96" height="96" alt="">
+        <div><p class="nm">ProBono</p><p class="where">Giving · iPhone</p></div>
+      </div>
+      <h2>Give one hour of <em>what you earn</em>.</h2>
+      <p class="app-lede">ProBono asks a single thing: promise the pay from one working hour to a charity you choose. Work the hour as you normally would, then send what it earned.</p>
+      <ul class="feats">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Your hour, your rhythm.</b> Weekly, fortnightly, monthly or just once.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>A nudge when it starts.</b> A notification before the hour and another when it begins.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>The money never touches the app.</b> You give directly to the charity, or ask your employer's payroll to do it.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>A record worth keeping.</b> Hours given, totals by charity, and a report you can share.</span></li>
+      </ul>
+      <p class="app-price">Free. No account, and your record stays on your phone.</p>
+      <div class="app-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/au/app/probono/id6762084984"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.84 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.73.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.52.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.01-2.82-1.08-2.84-4.3zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.07-1.13 3.3 1.19.09 2.41-.61 3.16-1.51z"/></svg>Download on the App Store</a>
+        <a class="btn btn-line" href="/probono/">More about ProBono</a>
+      </div>
+    </div>
+    <div class="app-vis">
+      <div class="duo">
+        <div class="phone"><img src="/assets/shots/probono-home.webp" width="603" height="1311" loading="lazy" decoding="async" alt="ProBono's Home screen: hours given this year, the next promised hour and the standing hours for three charities."></div>
+        <div class="phone"><img src="/assets/shots/probono-impact.webp" width="603" height="1311" loading="lazy" decoding="async" alt="ProBono's Impact screen: the year's giving, totals by charity and a forecast."></div>
+      </div>
+      <p class="shot-note">Real screens · example figures, not live data</p>
+    </div>
+  </article>
+
+  <article class="app caddy flip" id="maicaddy">
+    <div class="app-copy">
+      <div class="app-head">
+        <img src="/assets/icons/maicaddy.webp" width="96" height="96" alt="">
+        <div><p class="nm">MaiCaddy</p><p class="where">Golf gear · iPhone and iPad</p></div>
+      </div>
+      <h2>The golf bag, <em>looked after</em>.</h2>
+      <p class="app-lede">MaiCaddy estimates the wear on your grips and wedge grooves from how often you say you play and practise, then tells you what is fine, what is due soon and what is probably overdue.</p>
+      <ul class="feats">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Your bag from above.</b> Every club in its slot, each with a status dot you can read at a glance.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Do it yourself, or don't.</b> Step-by-step guides for regripping, cleaning and inspecting, with the cost of each route.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Ready for the insurer.</b> The bag's value added up, itemised, and shareable as a summary.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>A wish list.</b> Keep track of the gear you want and share the list.</span></li>
+      </ul>
+      <p class="app-price">Free. No account, and your bag stays on your device.</p>
+      <div class="app-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/au/app/maicaddy/id6787425314"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.84 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.73.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.52.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.01-2.82-1.08-2.84-4.3zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.07-1.13 3.3 1.19.09 2.41-.61 3.16-1.51z"/></svg>Download on the App Store</a>
+        <a class="btn btn-line" href="/maicaddy/">More about MaiCaddy</a>
+      </div>
+    </div>
+    <div class="app-vis">
+      <div class="duo">
+        <div class="phone"><img src="/assets/shots/maicaddy-bag.webp" width="603" height="1311" loading="lazy" decoding="async" alt="MaiCaddy's My bag screen: a top-down view of a golf bag with each club labelled."></div>
+        <div class="phone"><img src="/assets/shots/maicaddy-item.webp" width="603" height="1311" loading="lazy" decoding="async" alt="MaiCaddy's item screen for a 7 iron: the regrip status reads probably overdue, with a link to the step-by-step guide."></div>
+      </div>
+      <p class="shot-note">Real screens · example bag</p>
+    </div>
+  </article>
+
+  <article class="app cation" id="maication">
+    <div class="app-copy">
+      <div class="app-head">
+        <img src="/assets/logos/maication-icon.svg" width="96" height="96" alt="">
+        <div><p class="nm">MaiCation</p><p class="where">Family trips · in the browser</p></div>
+      </div>
+      <h2>The family trip, from loose ideas to <em>the day itself</em>.</h2>
+      <p class="app-lede">MaiCation lets a trip stay a pile of ideas for as long as it needs to, then hardens it into bookings. Everyone in the family signs in to the same trip, and there's nothing to install.</p>
+      <ul class="feats">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Reads what you already have.</b> It works from the confirmation emails already in your inbox.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>A memo the evening before.</b> What's happening tomorrow, with the references you'll need.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Passports in an encrypted vault.</b> And every price says when it was seen.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>An assistant that suggests.</b> It can propose changes, but it never books anything itself.</span></li>
+      </ul>
+      <p class="app-price">Free for most families. An A$19 pass adds a trip's worth of questions.</p>
+      <div class="app-cta">
+        <a class="btn btn-dark" href="https://holiday.maisoftware.app/signup">Start free</a>
+        <a class="btn btn-line" href="/maication/">More about MaiCation</a>
+        <a class="btn btn-line" href="/maication/pricing/">Pricing</a>
+      </div>
+    </div>
+    <div class="app-vis">
+      <img class="web-shot" src="/maication/assets/memo-phone-short.webp" width="780" height="1448" loading="lazy" decoding="async" alt="MaiCation's day page on a phone: Monday 7 September in Paris, the day's bookings with their references, and the daily memo.">
+      <p class="shot-note">Example day page · not live data</p>
+    </div>
+  </article>
+
+  <section class="web" id="regattahq" aria-label="Regatta HQ">
     <div class="web-copy">
       <p class="eyebrow">Also from the studio · on the web</p>
-      <h2>Regatta<em>HQ</em> — race day, run properly.</h2>
-      <p>Also for the browser rather than the iPhone. <strong>Regatta HQ</strong> is a modern regatta manager for rowing clubs and associations: entries, the programme, the lane draw, results and live results, all in one place.</p>
-      <p>Built on the web so it runs on the phone at the finish line and the laptop in the tower — nothing to install. The app will be hosted right here when it's ready.</p>
+      <h2>Regatta<em>HQ</em>: race day, run properly.</h2>
+      <p><strong>Regatta HQ</strong> is a regatta manager for rowing clubs and associations: entries, the programme, the lane draw, results and live results, all in one place.</p>
+      <p>It's built for the browser, so it runs on the phone at the finish line and the laptop in the tower.</p>
       <div class="web-links">
-        <a class="visit" href="/regattahq/">Visit Regatta HQ →</a>
+        <a class="btn btn-dark" href="/regattahq/">Visit Regatta HQ</a>
         <span class="soon">Launching soon</span>
       </div>
     </div>
@@ -908,11 +741,43 @@
         <div class="foot">Example race — not live data</div>
       </div>
     </div>
+  </section>
+
+</main>
+
+<section class="principles" aria-label="How we build">
+  <div class="wrap">
+    <h2>Small apps, <em>built to be kept</em>.</h2>
+    <div class="p-grid">
+      <div class="p-item">
+        <h3>Free to start</h3>
+        <p>Every app can be used without paying. Where there's a paid plan, that app's page says exactly what it adds.</p>
+      </div>
+      <div class="p-item">
+        <h3>Your records are yours</h3>
+        <p>ProBono and MaiCaddy need no account and keep everything on your device. Each app's privacy page says plainly what it stores and where.</p>
+      </div>
+      <div class="p-item">
+        <h3>Supported by the people who build it</h3>
+        <p>Write to us and the reply comes from the studio that wrote the code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap studio-inner">
+    <h2>A small studio, <em>on purpose</em>.</h2>
+    <div>
+      <p>Mai Software is an independent studio in Australia. We build small, careful apps for iPhone and the browser, and we maintain them ourselves.</p>
+      <p>If something's broken, confusing, or you wish it existed, we'd like to hear about it.</p>
+      <a class="btn btn-dark" href="mailto:support@maisoftware.app">support@maisoftware.app</a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="foot-inner">
+  <div class="wrap foot-inner">
     <div class="foot-brand">
       <a class="wordmark" href="/">mai<span class="dot">·</span>software</a>
       <p>Record-keepers for iPhone and the browser, made in Australia.</p>
@@ -932,11 +797,12 @@
         <a href="https://apps.apple.com/au/app/maicasa-home-manager/id6763749559">Maicasa ↗</a>
         <a href="https://apps.apple.com/au/app/maicellar/id6762577833">MaiCellar ↗</a>
         <a href="https://apps.apple.com/au/app/probono/id6762084984">ProBono ↗</a>
+        <a href="https://apps.apple.com/au/app/maicaddy/id6787425314">MaiCaddy ↗</a>
       </div>
       <div class="foot-col">
         <p class="h">On the web</p>
         <a href="https://holiday.maisoftware.app">MaiCation ↗</a>
-        <a href="/maication/pricing/">Pricing</a>
+        <a href="/maication/pricing/">MaiCation pricing</a>
       </div>
       <div class="foot-col">
         <p class="h">Studio</p>
@@ -946,7 +812,7 @@
       </div>
     </div>
   </div>
-  <div class="foot-bottom">
+  <div class="wrap foot-bottom">
     <span>&copy; 2026 Mai Software</span>
     <span class="mono">maisoftware.app</span>
   </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProBono — Give Your Professional Time</title>
-<meta name="description" content="Turn your skills into meaningful impact. ProBono makes it easy to give back through what you do best.">
+<title>ProBono — Give an Hour of Your Pay to Charity</title>
+<meta name="description" content="Work an hour as you normally would, then give that hour's pay to a charity you choose. ProBono keeps the promise, reminds you, and adds up what you've given.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -427,6 +427,52 @@ footer {
   background: #52b788;
   flex-shrink: 0;
 }
+
+/* ── Real screens ── */
+.screens {
+  max-width: 860px;
+  margin: 0 auto 72px;
+  padding: 0 32px;
+}
+.screens-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 32px);
+}
+.screens figure { margin: 0; }
+.screens .device {
+  aspect-ratio: 1206 / 2622;
+  border-radius: 13.5% / 6.2%;
+  background: #14171f;
+  padding: 2.6%;
+  box-shadow: 0 24px 48px rgba(26,31,46,0.16);
+}
+.screens .device img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: top;
+  border-radius: 11.2% / 5.1%;
+}
+.screens figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.screens figcaption b { display: block; font-weight: 600; color: var(--ink); font-size: 14px; }
+.screens-note {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-muted);
+}
+@media (max-width: 600px) {
+  .screens { padding: 0 20px; margin-bottom: 56px; }
+  .screens-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screens figure:nth-child(3) { display: none; }
+}
 </style>
 </head>
 <body>
@@ -445,8 +491,8 @@ footer {
   <div class="hero-icon">
     <img src="/assets/logos/Probono.png" alt="ProBono">
   </div>
-  <h1 class="hero-title">Did you know your professional skills could have a <em>meaningful impact</em> for charity?</h1>
-  <p class="hero-sub">Volunteer your time doing what you do best. Maximise the impact you can have for your chosen cause by pledging to donate what you earn in one hour per week, fortnight, or month to a good cause.</p>
+  <h1 class="hero-title">Did you know an hour of your working week could have a <em>meaningful impact</em> for charity?</h1>
+  <p class="hero-sub">Keep doing what you do best. Promise one hour of your working week, fortnight or month to a cause you choose, work it as you normally would, then give that hour's pay. ProBono reminds you and keeps count.</p>
   <a href="https://apps.apple.com/au/app/probono/id6762084984" class="hero-cta">
     <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.1 9.56c-.02-2.1 1.72-3.11 1.8-3.16-.98-1.43-2.51-1.63-3.06-1.65-1.3-.13-2.54.77-3.2.77-.67 0-1.68-.75-2.77-.73-1.42.02-2.74.83-3.48 2.1-1.49 2.57-.38 6.38 1.07 8.47.71 1.02 1.55 2.17 2.64 2.13 1.06-.04 1.46-.69 2.74-.69 1.28 0 1.64.69 2.76.67 1.14-.02 1.86-1.04 2.56-2.06.81-1.18 1.14-2.33 1.16-2.39-.03-.01-2.22-.85-2.24-3.37z" fill="currentColor"/><path d="M11.02 3.41C11.6 2.71 11.99 1.75 11.88.78c-.83.03-1.84.55-2.44 1.24-.54.61-1.01 1.59-.89 2.54.93.07 1.89-.47 2.47-1.15z" fill="currentColor"/></svg>
     Download on App Store
@@ -459,7 +505,7 @@ footer {
     <div>
       <p class="insight-label">Why it works</p>
       <h2 class="insight-heading">Your professional hour is worth more than you think</h2>
-      <p class="insight-body">Spending an hour volunteering in person is a generous act. But for most professionals, donating that hour's earnings to an effective charity can achieve far more measurable impact. This is the idea behind 'earning to give' — researched extensively by 80,000 Hours and the effective altruism community. GiveWell's cost-effectiveness analyses show how far a single dollar can go at the charities it rates highly. ProBono makes it easy to put this into practice.</p>
+      <p class="insight-body">Spending an hour volunteering in person is a generous act. But for many professionals, giving that hour's earnings to an effective charity may do more good. This is the idea behind 'earning to give', written about by 80,000 Hours and others in the effective altruism community, and GiveWell publishes its estimates of how far a dollar goes at the charities it rates highly. ProBono makes it easy to put this into practice.</p>
     </div>
     <div class="insight-stat">
       <div class="insight-stat-label">The case for earning to give</div>
@@ -476,12 +522,32 @@ footer {
 <section class="story-wrap">
   <div class="story-card">
     <p class="story-label">In practice</p>
-    <p class="story-text">Jenny starts her week by dedicating her first hour on a Monday morning to the Fred Hollows Foundation. By the end of the morning meeting, her single hour's salary goes towards the Foundation's work, which includes cataract surgery that restores sight — without taking a single day off work.</p>
+    <p class="story-text">Jenny starts her week by dedicating her first hour on a Monday morning to the Fred Hollows Foundation. When the hour is up, ProBono reminds her and she gives that hour's pay to the Foundation, whose work includes cataract surgery that restores sight — without taking a single day off work.</p>
     <span class="story-impact">
       <span class="story-impact-dot"></span>
       One hour &nbsp;·&nbsp; Eye care supported &nbsp;·&nbsp; Zero time off work
     </span>
   </div>
+</section>
+
+<!-- Screens -->
+<section class="screens">
+  <p class="section-label">In the app</p>
+  <div class="screens-row">
+    <figure>
+      <div class="device"><img src="/assets/shots/probono-promise.webp" width="603" height="1311" alt="Making a promise in ProBono: every Monday from 9am to 10am, an hour worked for a chosen charity at an hourly rate, repeating weekly."></div>
+      <figcaption><b>Make a promise</b>Pick the hour, the cause and how often.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><img src="/assets/shots/probono-home.webp" width="603" height="1311" alt="ProBono's home screen: hours given this year, the next promised hour, and a list of standing promises to three charities."></div>
+      <figcaption><b>See what's next</b>Your next hour and everything you've promised.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><img src="/assets/shots/probono-charities.webp" width="603" height="1311" loading="lazy" alt="ProBono's Charities screen: a list of recommended charities, each with a short description of its work."></div>
+      <figcaption><b>Choose a cause</b>Start from the list, or add your own.</figcaption>
+    </figure>
+  </div>
+  <p class="screens-note">Screens show example figures.</p>
 </section>
 
 <!-- How it works -->
@@ -497,7 +563,7 @@ footer {
         </svg>
       </div>
       <div class="step-heading">Make a pledge</div>
-      <div class="step-body">Decide how often you want to dedicate a working hour to charity — weekly, fortnightly, or monthly.</div>
+      <div class="step-body">Decide how often you want to dedicate a working hour to charity — weekly, fortnightly, monthly, or just once.</div>
     </div>
 
     <div class="step">
@@ -508,7 +574,7 @@ footer {
         </svg>
       </div>
       <div class="step-heading">Choose your charity</div>
-      <div class="step-body">Select from our recommended high-impact charities, or add your own favourite cause.</div>
+      <div class="step-body">Select from the recommended charities in the app, or add your own favourite cause.</div>
     </div>
 
     <div class="step">
@@ -530,7 +596,7 @@ footer {
         </svg>
       </div>
       <div class="step-heading">Work like normal</div>
-      <div class="step-body">When your hour arrives you'll be notified. Work even better knowing this hour is for charity.</div>
+      <div class="step-body">ProBono nudges you when your hour arrives, if you allow notifications. Work even better knowing this hour is for charity.</div>
     </div>
 
     <div class="step">
@@ -541,7 +607,7 @@ footer {
         </svg>
       </div>
       <div class="step-heading">Donate</div>
-      <div class="step-body">Don't forget to make the donation you pledged. We'll remind you, but this bit is up to you.</div>
+      <div class="step-body">Give the hour's pay to the charity yourself — the money never passes through ProBono. We'll remind you, but this bit is up to you.</div>
     </div>
 
   </div>
@@ -555,7 +621,7 @@ footer {
 
 <!-- Footer -->
 <footer>
-  <span class="footer-copy">&copy; 2025 Mai Software</span>
+  <span class="footer-copy">&copy; 2026 Mai Software</span>
   <a href="https://apps.apple.com/au/app/probono/id6762084984" class="footer-link">App Store</a>
   <a href="/probono/privacy" class="footer-link">Privacy Policy</a>
 </footer>
