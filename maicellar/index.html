@@ -253,11 +253,10 @@
   /* REAL SCREENS */
   .screens { padding: 0 32px 24px; position: relative; z-index: 2; }
   .screens-row {
-    max-width: 880px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); align-items: start;
+    max-width: 580px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); align-items: start;
   }
   .screens figure { margin: 0; }
-  .screens figure:nth-child(2) { margin-top: 36px; }
   .screens .device {
     aspect-ratio: 1206 / 2622; border-radius: 13.5% / 6.2%; background: #050201; padding: 2.6%;
     border: 1px solid var(--hairline-strong); box-shadow: var(--shadow-elev);
@@ -268,8 +267,6 @@
   @media (max-width: 640px) {
     .screens { padding: 0 20px 16px; }
     .screens-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .screens figure:nth-child(2) { margin-top: 28px; }
-    .screens figure:nth-child(3) { display: none; }
   }
 
   /* SECTIONS */
@@ -963,15 +960,11 @@
 <section class="screens" aria-label="MaiCellar on iPhone">
   <div class="screens-row">
     <figure>
-      <div class="device"><img src="/assets/shots/maicellar-wine.webp" width="603" height="1311" alt="A wine's page in MaiCellar: producer, vintage, grape, region, an estimated drinking window and tasting notes."></div>
-      <figcaption><b>Every bottle's story</b>Producer, vintage, region and when to drink it.</figcaption>
-    </figure>
-    <figure>
       <div class="device"><img src="/assets/shots/maicellar-pair.webp" width="603" height="1311" alt="MaiCellar's Pairing screen: a box to type what you're eating, a camera button, and quick picks such as grilled steak and roast chicken."></div>
       <figcaption><b>What to pour tonight</b>Type the dish or photograph the plate.</figcaption>
     </figure>
     <figure>
-      <div class="device"><img src="/assets/shots/maicellar-negroni.webp" width="603" height="1311" loading="lazy" alt="MaiCellar's Negroni recipe: marked as one you can make now, with a serves control and each ingredient ticked as in the cabinet."></div>
+      <div class="device"><img src="/assets/shots/maicellar-negroni.webp" width="603" height="1311" alt="MaiCellar's Negroni recipe: marked as one you can make now, with a serves control and each ingredient ticked as in the cabinet."></div>
       <figcaption><b>Cocktails from your shelf</b>See what you can make, scaled to the round.</figcaption>
     </figure>
   </div>

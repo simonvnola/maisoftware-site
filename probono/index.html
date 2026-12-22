@@ -436,8 +436,10 @@ footer {
 }
 .screens-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 3vw, 32px);
+  max-width: 540px;
+  margin: 0 auto;
 }
 .screens figure { margin: 0; }
 .screens .device {
@@ -471,7 +473,6 @@ footer {
 @media (max-width: 600px) {
   .screens { padding: 0 20px; margin-bottom: 56px; }
   .screens-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .screens figure:nth-child(3) { display: none; }
 }
 </style>
 </head>
@@ -522,7 +523,7 @@ footer {
 <section class="story-wrap">
   <div class="story-card">
     <p class="story-label">In practice</p>
-    <p class="story-text">Jenny starts her week by dedicating her first hour on a Monday morning to the Fred Hollows Foundation. When the hour is up, ProBono reminds her and she gives that hour's pay to the Foundation, whose work includes cataract surgery that restores sight — without taking a single day off work.</p>
+    <p class="story-text">For example, Jenny starts her week by dedicating her first hour on a Monday morning to the Fred Hollows Foundation. When the hour is up, ProBono reminds her and she gives that hour's pay to the Foundation, whose work includes cataract surgery that restores sight — without taking a single day off work.</p>
     <span class="story-impact">
       <span class="story-impact-dot"></span>
       One hour &nbsp;·&nbsp; Eye care supported &nbsp;·&nbsp; Zero time off work
@@ -535,19 +536,15 @@ footer {
   <p class="section-label">In the app</p>
   <div class="screens-row">
     <figure>
-      <div class="device"><img src="/assets/shots/probono-promise.webp" width="603" height="1311" alt="Making a promise in ProBono: every Monday from 9am to 10am, an hour worked for a chosen charity at an hourly rate, repeating weekly."></div>
-      <figcaption><b>Make a promise</b>Pick the hour, the cause and how often.</figcaption>
-    </figure>
-    <figure>
       <div class="device"><img src="/assets/shots/probono-home.webp" width="603" height="1311" alt="ProBono's home screen: hours given this year, the next promised hour, and a list of standing promises to three charities."></div>
       <figcaption><b>See what's next</b>Your next hour and everything you've promised.</figcaption>
     </figure>
     <figure>
-      <div class="device"><img src="/assets/shots/probono-charities.webp" width="603" height="1311" loading="lazy" alt="ProBono's Charities screen: a list of recommended charities, each with a short description of its work."></div>
+      <div class="device"><img src="/assets/shots/probono-charities.webp" width="603" height="1311" alt="ProBono's Charities screen: a list of recommended charities, each with a short description of its work."></div>
       <figcaption><b>Choose a cause</b>Start from the list, or add your own.</figcaption>
     </figure>
   </div>
-  <p class="screens-note">Screens show example figures.</p>
+  <p class="screens-note">Screens show example figures. Tax figures assume a 37% tax bracket and deductible gifts; yours will differ.</p>
 </section>
 
 <!-- How it works -->
