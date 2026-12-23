@@ -15,3 +15,9 @@
   and merges.
 - Agent definitions under .claude/agents/ are changed only on explicit
   instruction, never as part of a feature task.
+
+## Design rules
+
+- Never use the Fraunces serif font anywhere on the site. Homepage headings
+  and app names are Instrument Sans. The owner removed it in July 2026 and
+  again in December 2026 after a redesign brought it back.
