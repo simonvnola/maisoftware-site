@@ -18,6 +18,8 @@
 
 ## Design rules
 
-- Never use the Fraunces serif font anywhere on the site. Homepage headings
-  and app names are Instrument Sans. The owner removed it in July 2026 and
-  again in December 2026 after a redesign brought it back.
+- No serif fonts anywhere on the site, on any page or in the tab icon. Each
+  page uses its own sans font (Instrument Sans or DM Sans) for headings as
+  well as text. The owner had Fraunces removed in July 2026 and again in
+  December 2026, then every other serif (Cormorant Garamond, Libre Caslon
+  Display, Georgia) on 23 Dec 2026.
