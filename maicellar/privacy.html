@@ -343,7 +343,7 @@
 <header class="page-hero">
   <div class="page-hero-inner">
     <h1 class="page-title">Privacy <em>Policy</em></h1>
-    <div class="updated">Last updated 24 December 2026</div>
+    <div class="updated">Last updated 26 December 2026</div>
   </div>
 </header>
 
@@ -362,7 +362,7 @@
       <li><a href="#how-we-use-it">How we use it</a></li>
       <li><a href="#data-sharing">Data sharing</a></li>
       <li><a href="#sharing-mai-apps">Sharing between Mai apps</a></li>
-      <li><a href="#shared-wine-prices">Shared wine prices</a></li>
+      <li><a href="#shared-wine-prices">Shared prices</a></li>
       <li><a href="#known-products">Known wines and spirits</a></li>
       <li><a href="#ai-processing">AI processing</a></li>
       <li><a href="#data-retention">Data retention</a></li>
@@ -386,17 +386,19 @@
       <h2>Data we collect</h2>
       <ul>
         <li><strong>Account.</strong> Your email address and authentication tokens from Apple or GitHub sign in. We do not collect your name, phone number, or postal address.</li>
-        <li><strong>Cellar data.</strong> Wine names, vintages, regions, varietals, producers, quantities, purchase prices, estimated values, tasting notes, ratings, personal notes, drink windows, serving information, and status updates with their dates.</li>
-        <li><strong>Images.</strong> Photos you scan are sent to Anthropic for AI processing. Neither we nor Anthropic store these images beyond the immediate processing of your request.</li>
+        <li><strong>Cellar data.</strong> Wine names, vintages, regions, varietals, producers, quantities, purchase prices, estimated values, shelf prices you enter, tasting notes, ratings, personal notes, drink windows, serving information, and status updates with their dates.</li>
+        <li><strong>Cabinet data.</strong> The names, brands, types, styles, origins and alcohol of your spirits and other bottles, with purchase prices, estimated values, shelf prices you enter, ratings, notes and dates.</li>
+        <li><strong>Country for prices.</strong> The country your bottles are priced for. The app takes it from your phone&rsquo;s region setting the first time, if it is a country we cover, and you can change it in Account. Otherwise we use Australia.</li>
+        <li><strong>Images.</strong> Photos you scan are sent to Anthropic for AI processing. We save label and bottle photos with your account so you can see them in the app, until you delete the bottle or your account.</li>
         <li><strong>Senders you mark.</strong> Shop email addresses you mark in Missed wine orders, kept by Maicasa with your account.</li>
         <li><strong>Usage.</strong> The number of AI scans you have used and the date of your last pairing suggestion.</li>
-        <li><strong>What we do not collect.</strong> No device identifiers, no advertising IDs, and no location data.</li>
+        <li><strong>What we do not collect.</strong> No advertising IDs, and no location from GPS or your network. The only place we keep is the country for prices described above.</li>
       </ul>
     </section>
 
     <section id="how-we-use-it">
       <h2>How we use it</h2>
-      <p>We use your data to operate your wine cellar, process AI scanning and pairing requests, manage your subscription, send notifications you have opted into, respond to support enquiries, improve the accuracy of our AI features, and value wines for all members from the full prices on members&rsquo; invoices (see <a href="#shared-wine-prices">Shared wine prices</a>).</p>
+      <p>We use your data to operate your wine cellar, process AI scanning and pairing requests, manage your subscription, send notifications you have opted into, respond to support enquiries, improve the accuracy of our AI features, and value wines and spirits for all members (see <a href="#shared-wine-prices">Shared prices</a>).</p>
       <p>We do not run advertising, build behavioural profiles, or sell any data to third parties.</p>
     </section>
 
@@ -405,7 +407,7 @@
       <p>We share data only with the providers we need to run the service:</p>
       <ul>
         <li><strong>Supabase</strong> &mdash; database and authentication, with servers in Australia and the USA.</li>
-        <li><strong>Anthropic</strong> &mdash; AI processing for label scanning, food pairing and bottle details (when you open a wine in your Cellar or a spirit in your Cabinet, or ask for more details after a scan, what identifies the bottle is sent to look it up: for a wine, its name, producer, vintage, grape, region and alcohol; for a spirit, its name, brand, type, origin and alcohol. Your notes, prices, ratings and quantities are not), and, through Maicasa, emails you ask to be checked for wine orders (Anthropic is in the United States). Your data is not used to train their models.</li>
+        <li><strong>Anthropic</strong> &mdash; AI processing for label scanning, food pairing and bottle details (when you open a wine in your Cellar or a spirit in your Cabinet, or ask for more details after a scan, what identifies the bottle is sent to look it up: for a wine, its name, producer, vintage, grape, region and alcohol; for a spirit, its name, brand, type, origin and alcohol. Your notes, prices, ratings and quantities are not), price estimates (on the Sommelier plan, when you open your Cellar or Cabinet, or add or edit a bottle, the AI searches the web for a price in the country your prices are for: for a wine, from its name, producer, vintage, grape and region; for a spirit, from its name, brand, type and style. What you paid and the shelf prices you enter are not sent), and, through Maicasa, emails you ask to be checked for wine orders (Anthropic is in the United States). Your data is not used to train their models.</li>
         <li><strong>RevenueCat</strong> &mdash; subscription management, with payments processed by Apple.</li>
         <li><strong>Barnivore</strong> (barnivore.com) &mdash; a vegan drinks directory run by Thrust Labs Inc. To suggest products and show whether a drink or ingredient is listed as vegan friendly, we send its name, its producer or brand, or the words you type or share to find it. Some lookups go straight from your phone, so Barnivore also receives your IP address, as any website does. Others go through our servers. The result may be saved with your bottle. We do not send your account details or dietary preferences. MaiCellar is not affiliated with Barnivore.</li>
       </ul>
@@ -413,14 +415,19 @@
 
     <section id="sharing-mai-apps">
       <h2>Sharing between <em>Mai apps</em></h2>
-      <p>With your explicit opt-in (<strong>"Share cellar value with Maicasa"</strong> in Account), we share your cellar's bottle count and total estimated value &mdash; never individual wines &mdash; with your Maicasa account, matched by your account email. It appears in Maicasa's home contents inventory and refreshes while sharing is on. Turning the setting off removes it from Maicasa.</p>
+      <p>With your explicit opt-in (<strong>"Share cellar value with Maicasa"</strong> in Account), we share your cellar's bottle count and total estimated value &mdash; never individual wines &mdash; with your Maicasa account, matched by your account email. It appears in Maicasa's home contents inventory and refreshes while sharing is on. Turning the setting off removes it from Maicasa. The total is in Australian dollars and leaves out amounts in other currencies. For wines, it uses a shelf price you entered ahead of an estimate.</p>
       <p>If Maicasa&rsquo;s email scanner finds a wine order in your email while linking is on, the retailer, order number, date and each wine&rsquo;s name, producer, quantity and price are saved here under Orders. Nothing joins your cellar until you check the order in.</p>
       <p>If you pair this phone with Maicasa using a one-time code (<strong>Missed wine orders</strong> in Account), MaiCellar shows the sender, subject and date of emails from the last 30 days that Maicasa&rsquo;s scanner has not filed, which can include personal mail. They are read from Maicasa each time you open the screen and are not stored by MaiCellar. Anyone who uses MaiCellar on this phone can see them until you disconnect. When you pick an email, or mark a shop&rsquo;s sender address, Maicasa opens that mail and sends its sender, subject and text to Anthropic in the United States to look for a wine order; the addresses you mark are kept with your Maicasa account. See the <a href="/maicasa/privacy/">Maicasa privacy policy</a> for more. A pairing key is kept on this phone until you disconnect, sign out or delete your account.</p>
     </section>
 
     <section id="shared-wine-prices">
-      <h2>Shared wine <em>prices</em></h2>
-      <p>To value bottles, we combine full prices from the invoices, receipts and order emails that members scan or import into one typical price for each wine and vintage. A full price is a list price printed beside the price paid, or a price the invoice shows with no member or sale discount. It is used only when at least three members&rsquo; invoices agree and it is close to our own estimate. For each wine, we keep the full price we read and what kind of price it was, with your account, for up to 12 months, or until you delete that bottle or your account. If you discard a scan of a wine you don&rsquo;t keep in MaiCellar, it is removed within about a month. No other member sees your invoices, what you paid, or that you own a wine. You can turn this off in Account, under <strong>Share invoice prices</strong>; turning it off removes the prices already kept from your invoices.</p>
+      <h2>Shared <em>prices</em></h2>
+      <p>We keep one typical price for each wine or spirit in each country we cover: Australia, New Zealand, the United Kingdom, Ireland, the United States, Canada and Singapore. Members with that bottle in that country may see it as an estimated value. It can come from an AI look-up, a shelf price a member enters, or members&rsquo; invoices. The app shows which.</p>
+      <p>These prices are estimates and can be wrong. A shop named as a source has not checked the figure and is not connected with MaiCellar. If a price is wrong, email <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
+      <p><strong>AI look-ups.</strong> We may save the price our AI provider finds and use it for other members with the same bottle. It is saved with the product&rsquo;s name and details, which may be as you typed them, not with who looked it up or what anyone paid. For spirits, we do this only when the AI recognises the product. After 90 days, or 30 if the AI was unsure, we look the price up again the next time someone needs it.</p>
+      <p><strong>Shelf prices you enter.</strong> If you enter a "Shelf price near you" for a bottle, we may use it to price that bottle for other members in the same country. One member&rsquo;s price can be enough, so other members may see the exact figure you entered. We never show your name or say who entered it, but if few members have that bottle, someone who knows you might guess. If you share your cellar, people you share it with may be able to see it with your wine. If we have an AI price to compare with, we don&rsquo;t use a shelf price that is less than half or more than double it. We never use what you paid as a shelf price.</p>
+      <p>We keep the price and its country with your account, to share in this way, for up to 12 months after you last saved it, or until you remove it, delete your last bottle of that product, or delete your account. Your own copy stays with your bottle until you remove it. When a price is no longer shared, the shared figure goes back to our last estimate or is removed, usually within a day.</p>
+      <p><strong>Invoices (wines only).</strong> We also combine full prices from the invoices, receipts and order emails that members scan or import. A full price is a list price printed beside the price paid, or a price the invoice shows with no member or sale discount. Invoice prices are used only when at least three members&rsquo; invoices in that country agree and the result is close to our own estimate. For each wine, we keep the full price we read, what kind of price it was and the country your prices are for, with your account, for up to 12 months, or until you delete that bottle or your account. If you discard a scan of a wine you don&rsquo;t keep in MaiCellar, it is removed within about a month. No other member sees your invoices or what you paid, or learns from them that you own a wine. You can turn this off in Account, under <strong>Share invoice prices</strong>; turning it off removes the prices already kept from your invoices.</p>
       <p>If your phone&rsquo;s region or your App Store country is in the EU, the EEA, the UK or Switzerland, we ask before using your invoices this way.</p>
     </section>
 
@@ -439,7 +446,7 @@
 
     <section id="data-retention">
       <h2>Data retention</h2>
-      <p>We retain your data for as long as your account is active. If you delete your account, your data is deleted within 30 days. Full prices kept from your invoices follow the periods set out in <a href="#shared-wine-prices">Shared wine prices</a>. The product facts and descriptions in <a href="#known-products">Known wines and spirits</a> are not linked to your account, so they stay after you delete it.</p>
+      <p>We retain your data for as long as your account is active. If you delete your account, your data is deleted within 30 days. Shelf prices you enter and full prices kept from your invoices follow the periods set out in <a href="#shared-wine-prices">Shared prices</a>. The product facts and descriptions in <a href="#known-products">Known wines and spirits</a>, and the AI estimates in <a href="#shared-wine-prices">Shared prices</a>, are not linked to your account, so they stay after you delete it.</p>
       <p>You can request a full export of your cellar at any time by emailing <a href="mailto:support@maisoftware.app">support@maisoftware.app</a>.</p>
     </section>
 
