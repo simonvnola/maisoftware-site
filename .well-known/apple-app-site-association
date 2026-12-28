@@ -16,6 +16,8 @@
           "NOT /regattahq", "NOT /regattahq/*",
           "NOT /UBI", "NOT /UBI/*",
           "NOT /ubi", "NOT /ubi/*",
+          "NOT /maiconflicts", "NOT /maiconflicts/*",
+          "NOT /privacy", "NOT /privacy/*",
           "*"
         ]
       },
