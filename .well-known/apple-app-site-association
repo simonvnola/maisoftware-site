@@ -8,7 +8,16 @@
       },
       {
         "appID": "MYHX852Q3C.com.maicasa.homemanager",
-        "paths": ["*"]
+        "paths": [
+          "NOT /maicellar", "NOT /maicellar/*",
+          "NOT /maicaddy", "NOT /maicaddy/*",
+          "NOT /maication", "NOT /maication/*",
+          "NOT /probono", "NOT /probono/*",
+          "NOT /regattahq", "NOT /regattahq/*",
+          "NOT /UBI", "NOT /UBI/*",
+          "NOT /ubi", "NOT /ubi/*",
+          "*"
+        ]
       },
       {
         "appID": "MYHX852Q3C.com.maicasa.homemanager.clip",
